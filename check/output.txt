@@ -1,0 +1,6 @@
+n selection edges polygons walks max_per_pair sections rich_sections
+4 full 60 85 9360 4 1200 600
+4 partial 60 85 4246 4 1200 348
+7 full 105 145 17640 4 3900 1050
+7 partial 105 145 8292 4 3900 635
+All checks passed.

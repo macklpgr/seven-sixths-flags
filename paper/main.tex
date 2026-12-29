@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{teal}{HTML}{24534C}
+\definecolor{graytext}{HTML}{494949}
+\hypersetup{pdftitle={A seven-sixths bound for flags of seven-polytopes},
+pdfauthor={Mack Grenfell},linkcolor=teal,citecolor=teal,urlcolor=teal}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sect}[2]{\par\addvspace{11pt}\noindent\if\relax\detokenize{#1}\relax\else{\large\bfseries\color{teal}#1\quad}\fi{\large\bfseries #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\tagline}[1]{\par\addvspace{7pt}\noindent\textbf{#1}\quad\ignorespaces}
+\newcommand{\titleline}[2]{\noindent{\color{teal}\small\scshape #1}\par\vspace{5pt}\noindent{\LARGE\bfseries #2}\par\vspace{10pt}\noindent\ignorespaces}
+\newcommand{\stopproof}{\hfill$\square$}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{graytext}\small\itshape A seven-sixths bound for flags of seven-polytopes}
+\fancyhead[R]{\color{graytext}\small \thepage}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{1.15em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.1em}
+\linespread{1.045}
+\raggedbottom
+\begin{document}\color{ink}
+\thispagestyle{opening}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{18.5}{23}\selectfont\bfseries A seven-sixths bound for flags of seven-polytopes\par}
+\vspace{9pt}
+{\color{graytext}Mack Grenfell\hfill 29 December 2026\par}
+\vspace{12pt}
+\small\textbf{Abstract.}
+We bound the number of complete flags of any convex seven-polytope with $N$ nonempty faces by $O(N^{7/6})$. We use four-step walks in the face lattice to count incidences away from a partitioning hypersurface. On the hypersurface, tangent hyperplanes identify groups of incidences that descend to dimension six. A count in four-dimensional sections controls their total contribution.\par
+\endgroup
+\medskip\noindent
+A complete flag of a $d$-polytope $P$ contains one face of each dimension $0,\ldots,d-1$ in a chain. Write $\F(P)$ for the number of such flags, $N(P)$ for the number of nonempty faces including $P$, and $f_{ij}$ for the number of incidences between faces of dimensions $i<j$. B\'ar\'any asked if $\F=O_d(N)$ for fixed $d$ \cite[Problem~20]{K}. In dimension seven this holds for polytopes with simple facets \cite{S}. The general linear bound remains open. We improve the exponent $4/3$ in \cite[Theorem~4]{G}.
+
+\tagline{Theorem.} For every real convex seven-polytope $P$,
+\[
+             {f_{23}=O(N^{7/6})}
+             \qquad\text{and}\qquad {\F=O(N^{7/6})}.
+\]
+Here $N=N(P)$ and the implied constants are absolute.
+
+\sect{1}{Plan of the proof}
+Write $B$ for a polygon, $T$ for a three-face and $I=f_{23}$. We count pairs $B<T$.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.21\linewidth}p{.745\linewidth}@{}}
+\toprule
+\textbf{Step} & \textbf{What the step controls}\\
+\midrule
+Walks, \S2 & Four-step paths between face spans have at most four decodings once the last step escapes a specified space.\\[4pt]
+Partition, \S3 & Except for $O(N^{7/6})$ pairs, the planes of the polygons in each $T$ pass through one projective point.\\[4pt]
+Projection, \S4 & Each retained group gives a six-polytope with at most $N$ faces. The sum of the numbers of selected edges and polygons in these polytopes is $O(N)$.\\[4pt]
+Sections, \S5 & In a single group with $M$ selected edges and polygons, the incidence count $j$ satisfies $j^5\le C_0 M^6$.\\[4pt]
+Summation, \S6 & The six-dimensional theorem gives $j\le C_6 N$. Multiplying first, then summing sixth roots, costs $O(N^{7/6})$.\\
+\bottomrule
+\end{tabular}
+
+\sect{}{From incidences to flags}
+For an edge $e$ of $P$ the face figure $P/e$ has dimension five. Theorems~1 and 3 of \cite{G} give $\F(P/e)\le432 f_2(P/e)\le1728 f_1(P/e)$. Each flag through $e$ also chooses one of its two endpoints. Summing and using $f_1(T)\le3f_2(T)$ by planarity gives
+\[
+ I\le\F(P)=2\sum_e\F(P/e)\le3456 f_{13}\le10368 I.
+\]
+The first inequality holds because every incident pair extends to a flag and no flag contains two different pairs of these ranks.
+
+\newpage
+\titleline{02\quad /\quad Consecutive ranks}{Four steps through face spans}
+Embed a polytope at height one. The cone $C$ over it is pointed, and each face $X$ has a homogeneous span $L_X$ of dimension $\dim X+1$, called its rank. By exposedness $C\cap L_X$ is exactly the cone face over $X$. Thus spans identify faces and detect inclusion. Here we suppress $L$ when writing sums and intersections of spans.
+
+\tagline{Lemma 1.} Select $m$ faces of rank $r-1$ and $n$ faces of rank $r$ of the same polytope, for consecutive nonempty proper ranks. Select any $i$ incidences between them. Then
+\[
+ i\le 16(m+n)\qquad\text{or}\qquad i^4\le4096 m^2 n^3.
+ \tag{1}
+\]
+Polarity gives the version with the roles of $m,n$ interchanged.
+
+\tagline{Two consequences of convexity.}
+Among the rank-$r$ neighbors of a fixed rank-$(r-1)$ face $B$, at most two lie in a prescribed $(r+1)$-space through $B$. Also, among the facets of a fixed rank-$r$ face $T$, at most two contain a prescribed $(r-2)$-space in their spans. Both tests apply to linear spaces that need not be face spans.
+
+Indeed, for three distinct same-rank faces choose one relative interior vector in each cone face and one nonnegative exposing form for each. The evaluation matrix has zero diagonal and positive off-diagonal entries, hence positive determinant. In the first test all the forms kill $B$, so the vectors are independent modulo $B$. In the second the restricted forms on $T$ are independent, so their common kernel has codimension three.
+
+\tagline{Counting paths.}
+Assume $i>16(m+n)$ and put $a=i/(4m)$, $b=i/(4n)$. Repeatedly delete vertices of the incidence graph of current degree below $a$ on the lower side or below $b$ on the upper side. At most $ma+nb=i/2$ edges disappear. Count paths in what remains of the form
+\[
+   T_0\ \supset\ B_1\ \subset\ T_1\ \supset\ B_2\ \subset\ T_2
+   \qquad (T_1\ne T_0,\ B_2\ne B_1,\ T_2\not\subset T_0+T_1).
+\]
+The space $T_0+T_1$ has dimension $r+1$ as $T_0\cap T_1=B_1$. It contains $B_2$, so the first test excludes at most two last steps. This gives at least
+\[
+ (i/2)(a-1)(b-1)(a-2)\ge i^4/(1024m^2n)
+\]
+paths. Since $T_1=B_1+B_2$, the sum $T_0+T_2$ contains $T_1$. The last escape adds one dimension, so $T_0+T_2$ has dimension $r+2$. Consequently $T_0\cap T_2=B_1\cap B_2$ by inclusion and dimensions. The second test gives at most two possibilities for each of $B_1,B_2$ from the endpoints, and their sum fixes $T_1$. There are at most $4n^2$ paths. This proves (1).\stopproof
+
+\medskip\noindent
+The same argument works with any minimum degree $d>4$ on both sides. In \S5 we keep the factor four but count only the endpoint pairs that can actually occur.
+
+\newpage
+\titleline{03\quad /\quad Polynomial partition}{One projective point for each three-face}
+Let $V$ be the eight-dimensional homogeneous space and write $X^\circ$ for the annihilator of $L_X$ in $V^*$. Choose a generic five-space $K\subset V^*$. Then $K\cap T^\circ$ has dimension one and $K\cap B^\circ$ dimension two. Projectivizing gives points and lines in projective four-space, with precisely the required incidences.
+
+In detail, for every annihilator and pairwise intersection $U$ under consideration, $\dim(K\cap U)=\max(0,\dim U-3)$. This holds simultaneously by the nonvanishing of suitable minors in a generic basis choice. Distinct four-spaces meet in dimension at most three, and distinct five-spaces in dimension at most four. For a nonincident pair $T^\circ\not\subset B^\circ$ the intersection has dimension at most three. Hence the points are distinct, the lines are distinct and there are no accidental incidences. Use an affine chart containing every point and missing no entire line.
+
+\sect{}{Off the partitioning hypersurface}
+Put $D=\lceil N^{1/6}\rceil$. By polynomial partitioning \cite[Theorem~2.3]{HS}, there is a nonzero real polynomial $f$ of degree at most $D$ with at most $AN/D^4$ points in each connected component of $\{f\ne0\}$, for an absolute $A$. Each component lies in a single open cell since cell boundaries lie in the zero set. For each occupied component count its $n_i$ points and the $m_i$ lines incident with them. A line meeting this complement meets at most $D+1$ components by univariate root counting. Hence $\sum m_i\le (D+1)N$ and $\sum n_i\le N$. Apply (1) to the original faces in each component, then use Cauchy--Schwarz. The total cost is at most
+\begin{align*}
+ 16(D+2)N+8\sum_i m_i^{1/2}n_i^{3/4}
+ &\le 16(D+2)N+8\sqrt{(D+1)N}\sqrt{N\sqrt{AN/D^4}}\\
+ &=O(N^{7/6}).
+\end{align*}
+
+\sect{}{On the hypersurface, including singular points}
+Let $s(p)$ be the least order of a partial derivative of $f$ nonzero at $p$. At a zero $p$, choose a derivative $h$ of order $s(p)-1$ with nonzero gradient there. Use the tangent hyperplane of $h=0$ at $p$. For a line $\ell$, let $t(\ell)$ be the least order of a derivative not identically zero on $\ell$, allowing order zero. At every incidence $s(p)\ge t(\ell)$. Strict inequality costs at most $D$ points per line, by restricting one witnessing derivative to $\ell$. At equality the chosen $h$ vanishes on $\ell$, so the line lies in this tangent hyperplane. Choose arbitrary hyperplanes through the discarded points off the hypersurface.
+
+The projective closure of the hyperplane at $T$ corresponds to a four-space in $K$ containing $K\cap T^\circ$. Restriction $K\to L_T^*$ is onto with kernel $K\cap T^\circ$ of dimension one. The four-space therefore maps to a hyperplane in $L_T^*$, with annihilator a line $z_T\subset L_T$. For $B<T$ the image of $K\cap B^\circ$ is the line of forms killing $L_B$ in $L_T$. Call the occurrence good if $z_T\subset L_B$. Thus any incident line in the chosen hyperplane gives a good occurrence. The preceding bounds show there are $b=O(N^{7/6})$ bad occurrences in total.
+
+\newpage
+\titleline{04\quad /\quad Recovery and projection}{Grouping without counting a face too often}
+In a three-face $T$ write $b_T$ for its number of bad facets. We first bound the good facets with fewer than two good neighbors. Adjacency here means sharing an edge. A facet with at least four sides and at most one good neighbor has at least three bad neighbors. The bipartite planar graph on the $u$ such good facets and the bad facets gives $3u\le2(u+b_T)$, hence $u\le2b_T$.
+
+A good triangle with at least two bad neighbors can be assigned to the corner $v$ between two sides facing bad neighbors. Write $m_v$ for the number of bad facets through $v$. In the boundary of the dual three-polytope mark the $b_T$ vertices corresponding to bad facets. In each dual facet connect its marked vertices, if any, by a noncrossing tree with open arcs in the interior. A pair appears at most twice, since two distinct vertices lying on two different facets must be the endpoints of their common edge. This loopless plane multigraph gives $\sum_v(m_v-1)_+\le6b_T$. In the cyclic order at $v$, each assigned triangle is flanked by two bad entries. There are at most $m_v$ such triangles if $m_v\ge2$, and none otherwise. Thus at most $12b_T$ triangles are lost.
+
+\sect{}{Recovering the line}
+For every remaining good $B<T$, take two distinct good neighbors of $B$ in $T$. Their common edges with $B$ are distinct. Each edge span is the intersection of the two incident facet spans in $L_T$, so both contain $z_T$. These two-dimensional spans inside $L_B$ intersect exactly in the line $z_T$.
+
+Discard also $B$ with more than 600 sides. The sum of facet lengths in each $T$ is at most six times its facet count by planarity. Thus the loss $L$ satisfies $L\le15b+I/100$. Group by $z=z_T$. A retained polygon can occur in at most $\binom{600}{2}=179700$ groups and a three-face in at most one. Neighbor choices were made before these discards.
+
+\sect{}{Projecting along $z$}
+In a nonempty group project $C$ to $V/z$. The sum of nonnegative forms exposing one witnessing pair of edges is zero on $C$ precisely on $C\cap z$. It descends to a strictly positive form off the origin in the image cone. The latter is finitely generated and spans the quotient, so a section at value one is a six-polytope $Q$. Every nonzero cone face of the image lifts by pulling back its supporting form to a distinct nonzero face of $C$. Hence $N(Q)\le N$.
+
+If $z\subset L_X$, an exposing form for $X$ kills $z$. Its descended form shows that the image cone face has full inverse image in $C$ exactly the cone on $X$. Its dimension drops by one. Thus retained pairs become distinct edge--polygon pairs of $Q$. This works at a collapsed vertex ray or at a projective point at infinity.
+
+\newpage
+\titleline{05\quad /\quad Sections}{A bound when most polygon sides are selected}
+Consider each $T$ with at least one retained incidence. A side of its projected polygon $Y$ lifts fully to a face in $T$ of cone dimension three or two, since the kernel has dimension one. The first case gives a good facet. In the second, the lifted edge is incident to two bad facets. A good one would project onto the same side, contradicting the full lift. The number of these extra sides is at most $3b_T$ by planar adjacency on the bad facets. The selected sides are precisely those coming from retained pairs. Thus the total number of missing sides is at most $L+3b$. Delete each projected polygon having fewer than three quarters of its sides selected. Its selected sides number at most three times its missing sides. If $J$ is the total incidence count left, then
+\[
+ I\le J+4L+9b\le J+I/25+69b. \tag{2}
+\]
+
+\tagline{Lemma 2.} In a six-polytope select $n$ polygons, and on each select at least three quarters of its sides. For $m$ distinct selected edges and $j$ selected incidences, put $M=m+n$. Then $j^5\le 4\,784\,128 M^6$.
+
+\tagline{Proof.}
+Assume $j>16M$ as the other case is immediate. Peel both sides at $d=j/(4M)>4$. At most $Md=j/4$ incidences disappear. Call the surviving polygons large. For upper bounds we use their \emph{original} selections. Each large polygon has at least $d$ originally selected sides. Write $X,Y$ for polygon spans of rank three, $a,c$ for edge spans of rank two.
+
+\tagline{A section estimate.} For any family of large polygons lying in a five-space $W$, let $U$ be the union of their selected edges. Then $d$ times the family size is at most $12|U|$. Indeed slice $Q$ by the height-one flat of $W$. This section has dimension at most four and contains those polygons and edges as faces by restriction of exposing forms. Each polygon of length $l$ contributes at least $l/2\ge d/2$ consecutive pairs of selected sides. At each vertex of the section, mark the vertices of its figure corresponding to edges in $U$. Consecutive selected pairs give distinct edges between marks, since the two sides span the polygon. These graphs are planar, so the total is at most $6|U|$ as each marked edge has two ends. A section of dimension two has at most one polygon and satisfies the same estimate directly.
+
+\tagline{Counting intersecting spans.} Let $K_0$ count ordered large pairs $X,Y$ meeting in a one-space. Each gives at least $d/2$ selected sides $a$ of $X$ disjoint in span from $Y$, by the second test in \S2. Fix $a$. Each such $Y$ determines a unique five-space $W=a+Y$ containing $X=a+(X\cap Y)$. Let $h_W$ count the large $Y$ disjoint from $a$ giving $W$, and $k_W$ count large $X$ in $W$ selected at $a$. Spaces with $k_W\le2$ contribute at most $2n$ to $\sum_W k_W h_W$.
+
+Here the sum ranges over spaces with $h_W>0$, so $\sum_W h_W\le n$. For the spaces with $k_W\ge3$, let $U_W$ be the selected edge union of the $h_W$ polygons. For $c\in U_W$ the space $a+c$ has dimension four. At most two of the $k_W$ polygons lie in it by the first test in \S2. Every other $X$ fixes $W=X+c$ because $X+c$ then strictly contains $a+c$ and lies in $W$. Therefore for each fixed $c$, summing over $W$ with $k_W\ge3$ and $c\in U_W$ costs
+\[
+             \sum_W k_W\le3\sum_W(k_W-2)\le3r_a,
+\]
+where $r_a$ is the original selected degree of $a$.
+
+\newpage
+\titleline{06\quad /\quad Summation}{The bound and the remaining gap}
+Use $dh_W\le12|U_W|$ and sum first over the at most $m$ choices of $c$. Thus for fixed $a$ the contribution from $k_W\ge3$ is at most $36mr_a/d$. Summing also over $a$, using $\sum_a r_a=j$, gives
+\[
+ K_0 d/2\le 2mn+36mj/d\le146M^2.
+\]
+At least $j/2$ incidences survive peeling and each continuation allows at least $d/2$ choices. Hence the peeled graph supplies at least $(j/2)(d/2)^3$ escaping paths of \S2. The endpoints have rank three and meet in dimension one, so there are at most $4K_0$ paths. Thus $jd^4\le64\cdot292M^2$. Substituting $d=j/(4M)$ proves Lemma~2.\stopproof
+
+\sect{}{Proof of the theorem}
+For each group $z$ let $j_z$ count its remaining incidences, and $M_z$ its distinct selected edges plus its selected polygons. The recovery bound in \S4 gives $\sum_z M_z\le179701N$. Each pair in a group can be extended to a complete flag of its six-polytope $Q_z$, and no flag serves two different pairs. By \cite[Theorem~2]{G} we have $j_z\le C_6 N(Q_z)\le C_6 N$ with $C_6=10^{17}$. Multiply this by Lemma~2 to obtain
+\[
+ j_z^6\le 4\,784\,128 C_6 N M_z^6,\qquad
+ J=\sum_z j_z\le (4\,784\,128 C_6 N)^{1/6}\sum_z M_z.
+\]
+Together with (2) and the bound on $b$ this gives the theorem.\stopproof
+
+\tagline{What remains.}
+The proof still pays a superlinear cost on the polynomial partition and within the projected groups. In particular, a bound for each $N(Q_z)$ separately gives no linear bound for their sum. Many other faces of $P$ can survive in several projections. A strategy for a linear bound has to account for this reuse and for configurations with no large groups.
+
+\sect{}{Verification and authorship}
+\small
+The \href{https://github.com/macklpgr/seven-sixths-flags/tree/v1.0.0}{accompanying code} includes partial Lean verification. It proves Lemma~1 for a real realization of a graded lattice, the section multiplicity estimate for fixed edges, and the numerical deductions from the stated counts. The polynomial partition, geometric recovery and projection, planar estimates and assembly of the counts for actual polytopes remain paper arguments. The proof of the seven-dimensional theorem has not been formalized in full.
+
+OpenAI Codex, directed by Mack Grenfell, developed the mathematics, wrote the paper and ran the checks. Three additional Codex agents independently examined the argument in the source notes. No person has checked the proofs. This preprint has not been peer reviewed.
+
+\begingroup
+\renewcommand{\refname}{References}
+\begin{thebibliography}{HS}
+\setlength{\itemsep}{3pt}
+\bibitem[G]{G} M.~Grenfell, \emph{B\'ar\'any's question on flags and faces of polytopes: dimensions five and six}, 2026. \href{https://github.com/macklpgr/flags-and-faces/blob/v1.1.0/paper/main.pdf}{Version 1.1.0}, Theorems~1--4. Appendix~A gives an elementary proof of Theorem~3.
+\bibitem[S]{S} M.~Grenfell, \emph{Flags and faces of seven-polytopes with simple facets}, 2026. \href{https://github.com/macklpgr/flags-dimension-seven/blob/6231d5905f78db374048ade21db7da6c9b398b38/paper/main.pdf}{Preprint}.
+\bibitem[HS]{HS} M.~Hablicsek and Z.~Scherr, \emph{On the number of rich lines in high dimensional real vector spaces}, \href{https://arxiv.org/abs/1412.7025v4}{arXiv:1412.7025v4}, Theorem~2.3.
+\bibitem[K]{K} G.~Kalai, \emph{Problems for Imre B\'ar\'any's birthday}, 2017, \href{https://gilkalai.wordpress.com/wp-content/uploads/2017/05/imre.pdf}{Problem~20}.
+\end{thebibliography}
+\endgroup
+\end{document}

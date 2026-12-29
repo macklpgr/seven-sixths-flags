@@ -1,0 +1,118 @@
+lean --version
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf matches, tracked files clean
+plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9 matches, tracked files clean
+LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c matches, tracked files clean
+importGraph f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4 matches, tracked files clean
+proofwidgets b73b2425e20b658d63cd5ae2ed30be6348834470 matches, tracked files clean
+aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2 matches, tracked files clean
+Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e matches, tracked files clean
+batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1 matches, tracked files clean
+Cli 34f029c3662d55f9d83b8231c636030769aaa555 matches, tracked files clean
+def Seven.edgeSet : {L : Type} → Finset L → Finset L → (L → L → Prop) → Finset (L × L) :=
+fun {L} A B R => {p ∈ A ×ˢ B | R p.1 p.2}
+structure Kalai.Grading.Realization.{u_1, u_2} {L : Type u_1} [Lattice L] [BoundedOrder L] {r : ℕ}
+  (g : Kalai.Grading L r) (E : Type u_2) [AddCommGroup E] [Module ℝ E] : Type (max u_1 u_2)
+number of parameters: 8
+fields:
+  Kalai.Grading.Realization.vec : L → E
+  Kalai.Grading.Realization.form : L → E →ₗ[ℝ] ℝ
+  Kalai.Grading.Realization.nn : ∀ (x y : L), 0 ≤ (self.form y) (self.vec x)
+  Kalai.Grading.Realization.zero : ∀ (x y : L), (self.form y) (self.vec x) = 0 ↔ x ≤ y
+  Kalai.Grading.Realization.dim : Module.finrank ℝ E = r
+constructor:
+  Kalai.Grading.Realization.mk.{u_1, u_2} {L : Type u_1} [Lattice L] [BoundedOrder L] {r : ℕ} {g : Kalai.Grading L r}
+    {E : Type u_2} [AddCommGroup E] [Module ℝ E] (vec : L → E) (form : L → E →ₗ[ℝ] ℝ)
+    (nn : ∀ (x y : L), 0 ≤ (form y) (vec x)) (zero : ∀ (x y : L), (form y) (vec x) = 0 ↔ x ≤ y)
+    (dim : Module.finrank ℝ E = r) : g.Realization E
+def Kalai.Exposed.rank : {ι E : Type} →
+  [inst : AddCommGroup E] → [inst_1 : Module ℝ E] → (v : ι → E) → Kalai.Exposed.Face v → ℕ :=
+fun {ι E} [AddCommGroup E] [Module ℝ E] v S => Module.finrank ℝ ↥(Kalai.Exposed.space v S)
+Seven.decode {L E : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {d : ℕ}
+  {g : Kalai.Grading L d} (r : g.Realization E) {x y z a b : L} {k : ℕ} (rx : g.rk x = k + 1) (ry : g.rk y = k + 1)
+  (rz : g.rk z = k + 1) (ra : g.rk a = k) (rb : g.rk b = k) (ax : a ≤ x) (ay : a ≤ y) (by' : b ≤ y) (bz : b ≤ z)
+  (n : x ≠ y) (m : a ≠ b) (escape : ¬SixFlags.Sweep.plane r z ≤ SixFlags.Sweep.plane r x ⊔ SixFlags.Sweep.plane r y) :
+  Module.finrank ℝ ↥(SixFlags.Sweep.plane r x ⊔ SixFlags.Sweep.plane r z) = k + 3 ∧
+    SixFlags.Sweep.plane r x ⊓ SixFlags.Sweep.plane r z = SixFlags.Sweep.plane r a ⊓ SixFlags.Sweep.plane r b
+Seven.upper {L E : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {d : ℕ}
+  {g : Kalai.Grading L d} (r : g.Realization E) (A B : Finset L) (R : L → L → Prop) {k : ℕ}
+  (hA : ∀ i ∈ A, g.rk i = k + 1) (hB : ∀ i ∈ B, g.rk i = k) (ord : ∀ (x a : L), R x a → a ≤ x) :
+  (Seven.walks r A B R).card ≤ A.card * A.card * 4
+Seven.both {L E : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {d : ℕ}
+  {g : Kalai.Grading L d} (r : g.Realization E) (A B : Finset L) (R : L → L → Prop) {k : ℕ}
+  (hA : ∀ x ∈ A, g.rk x = k + 1) (hB : ∀ a ∈ B, g.rk a = k) (ord : ∀ (x a : L), R x a → a ≤ x) (hk : k < d) :
+  (Seven.edgeSet A B R).card ≤ 16 * (B.card + A.card) ∨
+    (Seven.edgeSet A B R).card ^ 4 ≤ 4096 * min (B.card ^ 2 * A.card ^ 3) (A.card ^ 2 * B.card ^ 3)
+Seven.points {ι E : Type} [Fintype ι] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (v : ι → E)
+  [Fact (∃ f, ∀ (i : ι), 0 < f (v i))] (k : ℕ) (hk : k < Kalai.Exposed.rank v ⊤) (A B : Finset (Kalai.Exposed.Face v))
+  (hA : ∀ x ∈ A, Kalai.Exposed.rank v x = k + 1) (hB : ∀ a ∈ B, Kalai.Exposed.rank v a = k) :
+  have I := (Seven.edgeSet A B fun x a => a ≤ x).card;
+  I ≤ 16 * (B.card + A.card) ∨ I ^ 4 ≤ 4096 * min (B.card ^ 2 * A.card ^ 3) (A.card ^ 2 * B.card ^ 3)
+'Seven.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.grouped {L E Z : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {d : ℕ}
+  {g : Kalai.Grading L d} (r : g.Realization E) (S : Finset Z) (A B : Z → Finset L) (R : Z → L → L → Prop)
+  (hA : ∀ z ∈ S, ∀ x ∈ A z, g.rk x = 4) (hB : ∀ z ∈ S, ∀ a ∈ B z, g.rk a = 3)
+  (ord : ∀ z ∈ S, ∀ (x a : L), R z x a → a ≤ x) (N F I C D : ℕ) (pos : 0 < N) (pc : 0 < C)
+  (sumA : ∑ z ∈ S, (A z).card ≤ N) (sumB : ∑ z ∈ S, (B z).card ≤ 66 * N)
+  (cap : ∀ z ∈ S, (Seven.edgeSet (A z) (B z) (R z)).card ≤ C * N)
+  (loss : ∀ (t : ℕ), N ≤ t ^ 5 → I ≤ 2 * ∑ z ∈ S, (Seven.edgeSet (A z) (B z) (R z)).card + D * N * t)
+  (reduction : F ≤ 10368 * I) : F ^ 5 ≤ 32 * (10368 * (2144 * C + D)) ^ 5 * N ^ 6
+'Seven.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.packed {L E : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+  {g : Kalai.Grading L 7} (r : g.Realization E) (A : Finset L) (a c : L) (S : Finset (Submodule ℝ E)) (ra : g.rk a = 2)
+  (rc : g.rk c = 2) (skew : SixFlags.Sweep.plane r a ⊓ SixFlags.Sweep.plane r c = ⊥) (inc : ∀ x ∈ A, a ≤ x)
+  (rx : ∀ x ∈ A, g.rk x = 3) (sub : ∀ W ∈ S, SixFlags.Sweep.plane r a ⊔ SixFlags.Sweep.plane r c ≤ W)
+  (rk : ∀ W ∈ S, Module.finrank ℝ ↥W = 5) (rich : ∀ W ∈ S, 3 ≤ (Seven.inside r A W).card) :
+  ∑ W ∈ S, (Seven.inside r A W).card ≤ 3 * A.card
+'Seven.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.charge {L E : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+  {g : Kalai.Grading L 7} (r : g.Realization E) (A B : Finset L) (a : L) (S : Finset (Submodule ℝ E))
+  (U : Submodule ℝ E → Finset L) (h : Submodule ℝ E → ℕ) (d j : ℕ) (ra : g.rk a = 2) (rb : ∀ c ∈ B, g.rk c = 2)
+  (skew : ∀ W ∈ S, ∀ c ∈ U W, SixFlags.Sweep.plane r a ⊓ SixFlags.Sweep.plane r c = ⊥) (inc : ∀ x ∈ A, a ≤ x)
+  (rx : ∀ x ∈ A, g.rk x = 3) (sub : ∀ W ∈ S, SixFlags.Sweep.plane r a ≤ W)
+  (inW : ∀ W ∈ S, ∀ c ∈ U W, SixFlags.Sweep.plane r c ≤ W) (inB : ∀ W ∈ S, U W ⊆ B)
+  (rk : ∀ W ∈ S, Module.finrank ℝ ↥W = 5) (rich : ∀ W ∈ S, 3 ≤ (Seven.inside r A W).card)
+  (sec : ∀ W ∈ S, j * h W ≤ 12 * d * (U W).card) :
+  j * ∑ W ∈ S, (Seven.inside r A W).card * h W ≤ 36 * d * B.card * A.card
+'Seven.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.sectionPower (m n j K b w heavy : ℕ)
+  (count :
+    16 * (m + n) < j →
+      j * K ≤ 8 * (m + n) * b ∧
+        b ≤ 2 * m * n + heavy ∧ j * heavy ≤ 36 * (4 * (m + n)) * m * j ∧ j ^ 4 ≤ 1024 * (m + n) ^ 3 * w ∧ w ≤ 4 * K) :
+  j ^ 5 ≤ 4784128 * (m + n) ^ 6
+'Seven.sectionPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.sevenSixths {Z : Type} (S : Finset Z) (M j : Z → ℕ) (N F I bad loss C D : ℕ) (pos : 0 < N)
+  (err : ∀ (t : ℕ), N ≤ t ^ 6 → bad ≤ D * N * t) (recover : 100 * loss ≤ 1500 * bad + I)
+  (keep : I ≤ ∑ z ∈ S, j z + 4 * loss + 9 * bad) (size : ∑ z ∈ S, M z ≤ 179701 * N) (cap : ∀ z ∈ S, j z ≤ C * N)
+  (per : ∀ z ∈ S, j z ^ 5 ≤ 4784128 * M z ^ 6) (reduction : F ≤ 10368 * I) :
+  F ^ 6 ≤ 64 * (10368 * (2 * 4784128 * C * 179701 + 72 * D)) ^ 6 * N ^ 7
+'Seven.sevenSixths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean compilation passed
+leanchecker -v Kalai extremal Geometry Walk Count Peel Lower Main Group Section Final Audit
+replaying Audit
+replaying Final
+replaying Section
+replaying Group
+replaying Main
+replaying Lower
+replaying Peel
+replaying Count
+replaying Walk
+replaying Geometry
+replaying extremal.Cone
+replaying Kalai.Finite
+replaying Kalai.Geometric
+replaying Kalai.RealSupport
+replaying Kalai.Realization
+replaying Kalai.Exposed
+replaying Kalai.Diamond
+replaying Kalai.Extremes
+Kernel replay passed
