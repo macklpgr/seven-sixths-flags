@@ -1,12 +1,12 @@
-import Six.Homogeneous
+import Six.Polygons
 import Descend
 import Intrinsic
 import Bisect
 import Sandwich
 import Topology
 
-/-! The actual convex-hull statement, with the five-dimensional input
-separated from all the counts. -/
+/-! The actual convex-hull statement, with the five-dimensional
+polygon estimate proved in the imported library. -/
 noncomputable section
 open scoped Classical
 open Finset Module Kalai Kalai.Hull SixFlags.Sweep
@@ -110,26 +110,24 @@ end
 theorem partitionFour : PartitionInput (64^4) :=
   partitionOfBisection (polynomialBisect (halfspaceOfBorsuk borsuk))
 
-/-- Seven-dimensional incidence and flag bounds for an arbitrary finite
-convex hull, conditional only on the five-dimensional
-polygon inequality for exposed configurations. -/
-theorem convexSeven (p : SixFlags.Cubic.ConfigurationBound)
+/-- Both seven-sixths bounds for an arbitrary real seven-polytope.
+The imported five-dimensional theorem supplies the estimate for the edge
+figures as well as the six-dimensional cap, which uses 10^17. -/
+theorem convexSevenOfFive
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {P : Set V} (poly : ∃ W : Finset V, P = convexHull ℝ (W : Set V))
     (dim : finrank ℝ (affineSpan ℝ P).direction = 7) :
     (SixFlags.ic P 2 3)^6 ≤ boundConstant (64^4)*(ordinaryCount P)^7 ∧
     (Nat.card (ProperFlags P 7))^6 ≤ boundConstant (64^4)*(ordinaryCount P)^7 :=
-  toPolytope _ (fun r => realized r (SixFlags.Cubic.polygon_of_configuration p)
-    partitionFour) poly dim
+  toPolytope _ (fun r => realized r SixFlags.polygon_inequality partitionFour) poly dim
 
-/-- Both the hypothesis and the conclusion use ordinary finite convex hulls.
-The six-dimensional factor in boundConstant is now 10^17. -/
-theorem convexSevenOfFive (p : SixFlags.FivePolygons)
+/-- The original entry point, now with the polygon premise discharged. -/
+theorem convexSeven
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {P : Set V} (poly : ∃ W : Finset V, P = convexHull ℝ (W : Set V))
     (dim : finrank ℝ (affineSpan ℝ P).direction = 7) :
     (SixFlags.ic P 2 3)^6 ≤ boundConstant (64^4)*(ordinaryCount P)^7 ∧
     (Nat.card (ProperFlags P 7))^6 ≤ boundConstant (64^4)*(ordinaryCount P)^7 :=
-  convexSeven (SixFlags.Cubic.configuration_iff.mpr p) poly dim
+  convexSevenOfFive poly dim
 
 end Seven

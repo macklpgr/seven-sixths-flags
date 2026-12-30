@@ -149,12 +149,4 @@ theorem configuration_iff : ConfigurationBound ↔ FivePolygons :=
 
 end Cubic
 
-open Kalai.Hull in
-theorem six_of_five_polygons (b : FivePolygons)
-    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    {P : Set V} (poly : ∃ W : Finset V, P = convexHull ℝ (W : Set V))
-    (dim : finrank ℝ (affineSpan ℝ P).direction = 6) :
-    Nat.card (ProperFlags P 6) ≤ 10^17 * ordinaryCount P :=
-  six_of_configuration (Cubic.configuration_iff.mpr b) poly dim
-
 end SixFlags
