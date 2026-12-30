@@ -31,7 +31,7 @@ pdfauthor={Mack Grenfell},linkcolor=teal,citecolor=teal,urlcolor=teal}
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{18.5}{23}\selectfont\bfseries A seven-sixths bound for flags of seven-polytopes\par}
 \vspace{9pt}
-{\color{graytext}Mack Grenfell\hfill 29 December 2026\par}
+{\color{graytext}Mack Grenfell\hfill Version 1.1.0\quad 29 December 2026\par}
 \vspace{12pt}
 \small\textbf{Abstract.}
 We bound the number of complete flags of any convex seven-polytope with $N$ nonempty faces by $O(N^{7/6})$. We use four-step walks in the face lattice to count incidences away from a partitioning hypersurface. On the hypersurface, tangent hyperplanes identify groups of incidences that descend to dimension six. A count in four-dimensional sections controls their total contribution.\par
@@ -102,12 +102,14 @@ The same argument works with any minimum degree $d>4$ on both sides. In \S5 we k
 
 \newpage
 \titleline{03\quad /\quad Polynomial partition}{One projective point for each three-face}
-Let $V$ be the eight-dimensional homogeneous space and write $X^\circ$ for the annihilator of $L_X$ in $V^*$. Choose a generic five-space $K\subset V^*$. Then $K\cap T^\circ$ has dimension one and $K\cap B^\circ$ dimension two. Projectivizing gives points and lines in projective four-space, with precisely the required incidences.
+Let $V$ be the eight-dimensional homogeneous space. Choose a linear map $u:V\to\R^4$ invertible on every $L_T$. Each restriction requires a single determinant to be nonzero. Their product is a nonzero polynomial, since a basis of any one $L_T$ can be extended to a basis of $V$. Write $s_T:\R^4\to L_T$ for the inverse.
 
-In detail, for every annihilator and pairwise intersection $U$ under consideration, $\dim(K\cap U)=\max(0,\dim U-3)$. This holds simultaneously by the nonvanishing of suitable minors in a generic basis choice. Distinct four-spaces meet in dimension at most three, and distinct five-spaces in dimension at most four. For a nonincident pair $T^\circ\not\subset B^\circ$ the intersection has dimension at most three. Hence the points are distinct, the lines are distinct and there are no accidental incidences. Use an affine chart containing every point and missing no entire line.
+Choose $h\in V^*$ so the points $p_T=h\circ s_T$ in $(\R^4)^*$ are distinct. Indeed the maps $s_T$ have different images, and each equality $h\circ s_T=h\circ s_{T'}$ excludes a proper subspace of choices for $h$. For $B<T$, $s_T$ on $u(L_B)$ is fixed by $B$. Thus all $p_T$ with $T>B$ lie on the affine line $\ell_B$ of extensions of $h\circ(u|_{L_B})^{-1}$ from $u(L_B)$. Its direction annihilates $u(L_B)$. We index lines by $B$ and count only the original incidences, so coincident lines and extra incidences cause no difficulty.
 
 \sect{}{Off the partitioning hypersurface}
-Put $D=\lceil N^{1/6}\rceil$. By polynomial partitioning \cite[Theorem~2.3]{HS}, there is a nonzero real polynomial $f$ of degree at most $D$ with at most $AN/D^4$ points in each connected component of $\{f\ne0\}$, for an absolute $A$. Each component lies in a single open cell since cell boundaries lie in the zero set. For each occupied component count its $n_i$ points and the $m_i$ lines incident with them. A line meeting this complement meets at most $D+1$ components by univariate root counting. Hence $\sum m_i\le (D+1)N$ and $\sum n_i\le N$. Apply (1) to the original faces in each component, then use Cauchy--Schwarz. The total cost is at most
+Put $D=\lceil N^{1/6}\rceil$. Polynomial partitioning \cite[Theorem~2.3]{HS} gives a nonzero polynomial $f$ of degree at most $D$ with at most $AN/D^4$ points in each component of $\{f\ne0\}$. Section~7 gives the construction with $A=64^4$. A line that meets the complement meets at most $D+1$ components by univariate root counting.
+
+In each occupied component let $n_i$ count its points and $m_i$ the polygon labels incident with them. Thus $\sum m_i\le(D+1)N$ and $\sum n_i\le N$. By (1) and Cauchy--Schwarz the cost off the hypersurface is at most
 \begin{align*}
  16(D+2)N+8\sum_i m_i^{1/2}n_i^{3/4}
  &\le 16(D+2)N+8\sqrt{(D+1)N}\sqrt{N\sqrt{AN/D^4}}\\
@@ -115,20 +117,27 @@ Put $D=\lceil N^{1/6}\rceil$. By polynomial partitioning \cite[Theorem~2.3]{HS},
 \end{align*}
 
 \sect{}{On the hypersurface, including singular points}
-Let $s(p)$ be the least order of a partial derivative of $f$ nonzero at $p$. At a zero $p$, choose a derivative $h$ of order $s(p)-1$ with nonzero gradient there. Use the tangent hyperplane of $h=0$ at $p$. For a line $\ell$, let $t(\ell)$ be the least order of a derivative not identically zero on $\ell$, allowing order zero. At every incidence $s(p)\ge t(\ell)$. Strict inequality costs at most $D$ points per line, by restricting one witnessing derivative to $\ell$. At equality the chosen $h$ vanishes on $\ell$, so the line lies in this tangent hyperplane. Choose arbitrary hyperplanes through the discarded points off the hypersurface.
+At a zero $p$ of $f$, let $s(p)$ be the least order of a partial derivative nonzero at $p$. Choose a derivative of order $s(p)-1$ with nonzero gradient $y_p\in\R^4$ there. On each line $\ell$ let $t(\ell)$ be the least order with a derivative not identically zero on $\ell$, allowing order zero. At an incidence on the hypersurface, $s(p)\ge t(\ell)$. Strict inequality costs at most $D$ points per line by restricting one witnessing derivative. At equality the chosen derivative vanishes along the line, so its tangent hyperplane contains the line.
 
-The projective closure of the hyperplane at $T$ corresponds to a four-space in $K$ containing $K\cap T^\circ$. Restriction $K\to L_T^*$ is onto with kernel $K\cap T^\circ$ of dimension one. The four-space therefore maps to a hyperplane in $L_T^*$, with annihilator a line $z_T\subset L_T$. For $B<T$ the image of $K\cap B^\circ$ is the line of forms killing $L_B$ in $L_T$. Call the occurrence good if $z_T\subset L_B$. Thus any incident line in the chosen hyperplane gives a good occurrence. The preceding bounds show there are $b=O(N^{7/6})$ bad occurrences in total.
+Put $z_T=\R s_T(y_{p_T})$ at these zeros, and take any line in $L_T$ at other points. Call $B<T$ good if $z_T\subset L_B$. At equality the direction of $\ell_B$ kills $y_{p_T}$, so $y_{p_T}\in u(L_B)$ and the pair is good. The total number $b$ of bad occurrences is therefore $O(N^{7/6})$.
 
 \newpage
 \titleline{04\quad /\quad Recovery and projection}{Grouping without counting a face too often}
-In a three-face $T$ write $b_T$ for its number of bad facets. We first bound the good facets with fewer than two good neighbors. Adjacency here means sharing an edge. A facet with at least four sides and at most one good neighbor has at least three bad neighbors. The bipartite planar graph on the $u$ such good facets and the bad facets gives $3u\le2(u+b_T)$, hence $u\le2b_T$.
-
-A good triangle with at least two bad neighbors can be assigned to the corner $v$ between two sides facing bad neighbors. Write $m_v$ for the number of bad facets through $v$. In the boundary of the dual three-polytope mark the $b_T$ vertices corresponding to bad facets. In each dual facet connect its marked vertices, if any, by a noncrossing tree with open arcs in the interior. A pair appears at most twice, since two distinct vertices lying on two different facets must be the endpoints of their common edge. This loopless plane multigraph gives $\sum_v(m_v-1)_+\le6b_T$. In the cyclic order at $v$, each assigned triangle is flanked by two bad entries. There are at most $m_v$ such triangles if $m_v\ge2$, and none otherwise. Thus at most $12b_T$ triangles are lost.
+Fix a three-face $T$ with $b_T$ bad facets. We need to recover $z_T$ from a polygon $B$ without knowing which $T$ contains it. Keep a good facet $B$ if it has at most 600 sides and two distinct sides whose spans contain $z_T$.
 
 \sect{}{Recovering the line}
-For every remaining good $B<T$, take two distinct good neighbors of $B$ in $T$. Their common edges with $B$ are distinct. Each edge span is the intersection of the two incident facet spans in $L_T$, so both contain $z_T$. These two-dimensional spans inside $L_B$ intersect exactly in the line $z_T$.
+Two distinct side spans in $L_B$ are planes in a three-space, so they meet in exactly one line. Thus a retained polygon has at most $\binom{600}{2}=179700$ possible lines. We count discarded facets next.
 
-Discard also $B$ with more than 600 sides. The sum of facet lengths in each $T$ is at most six times its facet count by planarity. Thus the loss $L$ satisfies $L\le15b+I/100$. Group by $z=z_T$. A retained polygon can occur in at most $\binom{600}{2}=179700$ groups and a three-face in at most one. Neighbor choices were made before these discards.
+Consider a good polygon with at most one side span containing $z_T$. Choose a vertex $v$ outside that side, or any vertex if there is no such side. The two sides at $v$ lead to different neighboring facets of $T$. Both neighbors are bad. Indeed, the span of a shared edge is the intersection of the two facet spans, so a good neighbor would put $z_T$ in the edge span.
+
+Let $m_v$ be the number of bad facets through $v$. In the cyclic order at $v$, every assigned polygon lies between two distinct bad entries. There are at most $m_v$ such polygons if $m_v\ge2$ and none otherwise. The number assigned is thus at most $2(m_v-1)_+$.
+
+\sect{}{Counting marked corners}
+In the dual three-polytope mark the $b_T$ vertices for bad facets. Inside each dual facet connect its marked vertices by a noncrossing tree, with open arcs in the interior. A pair occurs at most twice. If two vertices belong to two different facets, they are the endpoints of the common edge. Removing duplicate arcs leaves a simple planar graph, so
+\[
+        \sum_v(m_v-1)_+\le 6b_T .
+\]
+This bounds the assigned polygons by $12b_T$, including triangles. The sum of all facet lengths in $T$ is at most six times the facet count by planarity. Discarding long polygons and the bad occurrences as well, the total loss over all $T$ satisfies $L\le15b+I/100$. Group the remaining pairs by $z=z_T$. Each three-face occurs in at most one group.
 
 \sect{}{Projecting along $z$}
 In a nonempty group project $C$ to $V/z$. The sum of nonnegative forms exposing one witnessing pair of edges is zero on $C$ precisely on $C\cap z$. It descends to a strictly positive form off the origin in the image cone. The latter is finitely generated and spans the quotient, so a section at value one is a six-polytope $Q$. Every nonzero cone face of the image lifts by pulling back its supporting form to a distinct nonzero face of $C$. Hence $N(Q)\le N$.
@@ -137,7 +146,7 @@ If $z\subset L_X$, an exposing form for $X$ kills $z$. Its descended form shows 
 
 \newpage
 \titleline{05\quad /\quad Sections}{A bound when most polygon sides are selected}
-Consider each $T$ with at least one retained incidence. A side of its projected polygon $Y$ lifts fully to a face in $T$ of cone dimension three or two, since the kernel has dimension one. The first case gives a good facet. In the second, the lifted edge is incident to two bad facets. A good one would project onto the same side, contradicting the full lift. The number of these extra sides is at most $3b_T$ by planar adjacency on the bad facets. The selected sides are precisely those coming from retained pairs. Thus the total number of missing sides is at most $L+3b$. Delete each projected polygon having fewer than three quarters of its sides selected. Its selected sides number at most three times its missing sides. If $J$ is the total incidence count left, then
+Consider each $T$ with at least one retained incidence. A side of its projected polygon $Y$ lifts fully to a face in $T$ of cone dimension three or two, since the kernel has dimension one. The first case gives a good facet. In the second, the lifted edge is incident to two bad facets. A good one would project onto the same side, contradicting the full lift. The number of these extra sides is at most $3b_T$ by planar adjacency on the bad facets. Write $q_T$ for the original facet count and $k_T$ for the retained count. Keep the projected polygon only if $4k_T\ge3(q_T+3b_T)$. It then has at least three quarters of its sides selected. Otherwise $k_T\le3(q_T-k_T)+9b_T$. Summing over discarded polygons, with $J$ incidences left, gives
 \[
  I\le J+4L+9b\le J+I/25+69b. \tag{2}
 \]
@@ -176,11 +185,32 @@ Together with (2) and the bound on $b$ this gives the theorem.\stopproof
 \tagline{What remains.}
 The proof still pays a superlinear cost on the polynomial partition and within the projected groups. In particular, a bound for each $N(Q_z)$ separately gives no linear bound for their sum. Many other faces of $P$ can survive in several projections. A strategy for a linear bound has to account for this reuse and for configurations with no large groups.
 
-\sect{}{Verification and authorship}
-\small
-The \href{https://github.com/macklpgr/seven-sixths-flags/tree/v1.0.0}{accompanying code} includes partial Lean verification. It proves Lemma~1 for a real realization of a graded lattice, the section multiplicity estimate for fixed edges, and the numerical deductions from the stated counts. The polynomial partition, geometric recovery and projection, planar estimates and assembly of the counts for actual polytopes remain paper arguments. The proof of the seven-dimensional theorem has not been formalized in full.
+\sect{}{What Lean checks}
+The \href{https://github.com/macklpgr/seven-sixths-flags/tree/v1.1.0/lean}{formal proof} starts with a finite convex hull of affine dimension seven, even in a larger ambient space. The declaration \texttt{Seven.convexSeven} bounds both $f_{23}^6$ and $\F^6$ by an explicit absolute constant times $N^7$. It has one mathematical hypothesis, the inequality
+\[
+                    f_2(Q)\le4f_1(Q)\quad\text{for every real five-polytope }Q.
+\]
+This is the all-polygons case of \cite[Theorem~3]{G}, proved there on paper. It is used for the edge figures in \S1 and in the six-dimensional bound. The Lean proof of the latter uses $C_6=8\,978\,450\,801\,040\,000\,000$. The smaller constant in the proof above comes from the written proof in \cite{G}.
 
-OpenAI Codex, directed by Mack Grenfell, developed the mathematics, wrote the paper and ran the checks. Three additional Codex agents independently examined the argument in the source notes. No person has checked the proofs. This preprint has not been peer reviewed.
+The code proves the partition estimate from Borsuk--Ulam, using the Tau Ceti contributors' Lean proof of that theorem \cite{TC}. It constructs the projection, counts its sides and proves Lemma~2 for arbitrary selections meeting the stated density condition. In particular, it does not assume the existence of a family of groups satisfying the estimates in this section.
+
+\newpage
+\titleline{07\quad /\quad Polynomial partition}{Four bisections at a time}
+Here is the version of the Guth--Katz construction \cite[\S4]{GK} used in the formal proof. Given $n$ points in four-space and an integer $D\ge1$, we want a nonzero polynomial of degree at most $D$ leaving at most $64^4 n/D^4$ points in any one component of its complement.
+
+\tagline{A simultaneous cut.}
+For an integer $d\ge1$, take the tensor products of the univariate interpolation polynomials for $d$ distinct real nodes in each coordinate. These $d^4$ polynomials have degree at most $4(d-1)$ and are independent by evaluation on the grid. Let $f_a$ be their linear combination with coefficient vector $a$ on the unit sphere.
+
+For each of fewer than $d^4$ finite sets $S$, take the lower median $m_S(a)$ of $f_a$ on $S$, with value zero for the empty set. It is continuous, since for nonempty $S$ it is the maximum, over strict majorities of $S$, of the minimum on that majority. The map with coordinates $m_S(a)-m_S(-a)$ is continuous and odd. By Borsuk--Ulam it has a zero. At this vector neither strict sign can hold on a majority of any $S$. The polynomial is nonzero and has degree at most $4d$.
+
+\tagline{Keeping track of the degree.}
+Start with the constant one. At scale $k=1,2,4,\ldots$ we have at most $k^4$ sign classes, each containing at most $n/k^4$ points, and the product so far has degree at most $32(k-1)$. Bisect all current classes simultaneously four times, always setting $d=2k$. Before the last cut there are at most $8k^4<(2k)^4$ classes. Ignore zeros when forming the two children of a class. Each new factor costs at most $8k$ degrees, so the product at scale $2k$ has degree at most $32(2k-1)$.
+
+Take the largest dyadic $k$ with $32(k-1)\le D$. Then $D<64k$, which gives the desired bound. Every factor has constant sign on a connected component off the product's zero set. One can also work directly with sign classes, since a segment joining two different classes meets the zero set.
+
+\sect{}{Authorship and review}
+\small
+OpenAI Codex, directed by Mack Grenfell, developed the mathematics, wrote the paper and ran the checks. Three other Codex agents reviewed the original argument. A further Codex review covered the revised reduction. No person has checked the proofs. This preprint has not been peer reviewed.
 
 \begingroup
 \renewcommand{\refname}{References}
@@ -188,6 +218,8 @@ OpenAI Codex, directed by Mack Grenfell, developed the mathematics, wrote the pa
 \setlength{\itemsep}{3pt}
 \bibitem[G]{G} M.~Grenfell, \emph{B\'ar\'any's question on flags and faces of polytopes: dimensions five and six}, 2026. \href{https://github.com/macklpgr/flags-and-faces/blob/v1.1.0/paper/main.pdf}{Version 1.1.0}, Theorems~1--4. Appendix~A gives an elementary proof of Theorem~3.
 \bibitem[S]{S} M.~Grenfell, \emph{Flags and faces of seven-polytopes with simple facets}, 2026. \href{https://github.com/macklpgr/flags-dimension-seven/blob/6231d5905f78db374048ade21db7da6c9b398b38/paper/main.pdf}{Preprint}.
+\bibitem[GK]{GK} L.~Guth and N.~H.~Katz, \emph{On the Erd\H os distinct distance problem in the plane}, \href{https://arxiv.org/abs/1011.4105v3}{arXiv:1011.4105v3}, Theorem~4.1 and Corollary~4.4.
+\bibitem[TC]{TC} The Tau Ceti contributors, \emph{The Borsuk--Ulam theorem}, \href{https://github.com/TauCetiProject/TauCeti/blob/3b8e3a1a5e2eba91c26ce3194549ead045dc29af/TauCeti/Topology/BorsukUlam.lean}{Lean source, revision 3b8e3a1}.
 \bibitem[HS]{HS} M.~Hablicsek and Z.~Scherr, \emph{On the number of rich lines in high dimensional real vector spaces}, \href{https://arxiv.org/abs/1412.7025v4}{arXiv:1412.7025v4}, Theorem~2.3.
 \bibitem[K]{K} G.~Kalai, \emph{Problems for Imre B\'ar\'any's birthday}, 2017, \href{https://gilkalai.wordpress.com/wp-content/uploads/2017/05/imre.pdf}{Problem~20}.
 \end{thebibliography}

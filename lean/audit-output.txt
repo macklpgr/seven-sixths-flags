@@ -1,14 +1,95 @@
-lean --version
 Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf matches, tracked files clean
-plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9 matches, tracked files clean
-LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c matches, tracked files clean
-importGraph f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4 matches, tracked files clean
-proofwidgets b73b2425e20b658d63cd5ae2ed30be6348834470 matches, tracked files clean
-aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2 matches, tracked files clean
-Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e matches, tracked files clean
-batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1 matches, tracked files clean
-Cli 34f029c3662d55f9d83b8231c636030769aaa555 matches, tracked files clean
+Building Kalai.Finite
+Building Kalai.Realization
+Building Kalai.Exposed
+Building Kalai.Extremes
+Building Kalai.Diamond
+Building Kalai.Geometric
+Building Kalai.RealSupport
+Building extremal.Cone
+Building Geometry
+Building Walk
+Building Count
+Building Lower
+Building Peel
+Building Main
+Building geometry.Corners
+Building Five.Sparse
+Building Five.Mids
+Building Five.Band
+Building geometry.Figure
+Building Five.Cuts
+Building Five.Flags
+Building Kalai.Hull
+Building Five.Main
+Building Five.Intrinsic
+Building extremal.SixFlags
+Building extremal.SixTree
+Building Planar
+Building DualMarks
+Building Projection
+Building Sides
+Building Recovery
+Building Lift
+Building Six.Pressure
+Building extremal.SixRows
+Building Six.Local.SixDefs
+Building Six.Local.SixCells
+Building Six.Local.SixTriangle
+Building Six.Local.SixCount
+Building Six.Local.SixDegree
+Building Six.Local.SixPolygon
+Building Six.Local.SixObstruction
+Building Kalai.Marking
+Building Kalai.Entropy
+Building Kalai.Cuts
+Building Kalai.CutReverse
+Building Six.Local.SixReach
+'SixFlags.Local.local_flag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Six.Balance
+Building Six.Inputs
+Building Six.Census
+Building extremal.Sweep
+Building Six.Sums
+Building Six.Accounting
+Building extremal.Euler
+Building Six.Matching
+Building Six.Zero
+Building extremal.CellFlags
+Building Six.Exact
+Building extremal.Penalties
+Building extremal.TotalCost
+Building Six.Figures
+Building Six.Local.SixCombine
+'SixFlags.linear_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFlags.six_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FlagReduction
+Building Group
+Building Section
+Building Final
+Building Intersections
+Building Corners
+Building Selected
+Building Descend
+Building Six.Channels
+Building extremal.Triangulate
+Building Six.Polygon
+Building Six.Residual
+Building Six.Exposure
+Building Six.Geometric
+Building Intrinsic
+Building Tangent
+Building Partition
+Building Bisect
+Building Sandwich
+Building Borsuk
+Building TauCeti.Combinatorics.Tucker.Flag
+Building TauCeti.Combinatorics.Tucker.Lattice
+Building TauCeti.Topology.BorsukUlam
+Building Topology
+Building Polytope
+Building Audit
+Built 87 modules from source.
 def Seven.edgeSet : {L : Type} → Finset L → Finset L → (L → L → Prop) → Finset (L × L) :=
 fun {L} A B R => {p ∈ A ×ˢ B | R p.1 p.2}
 structure Kalai.Grading.Realization.{u_1, u_2} {L : Type u_1} [Lattice L] [BoundedOrder L] {r : ℕ}
@@ -95,24 +176,263 @@ Seven.sevenSixths {Z : Type} (S : Finset Z) (M j : Z → ℕ) (N F I bad loss C 
   (per : ∀ z ∈ S, j z ^ 5 ≤ 4784128 * M z ^ 6) (reduction : F ≤ 10368 * I) :
   F ^ 6 ≤ 64 * (10368 * (2 * 4784128 * C * 179701 + 72 * D)) ^ 6 * N ^ 7
 'Seven.sevenSixths' depends on axioms: [propext, Classical.choice, Quot.sound]
-Clean compilation passed
-leanchecker -v Kalai extremal Geometry Walk Count Peel Lower Main Group Section Final Audit
-replaying Audit
-replaying Final
+@[reducible] def Kalai.Hull.Faces : {E : Type} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Set E → Type :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] P => { S // IsExposed ℝ P S }
+def Kalai.Hull.ProperFlags : {E : Type} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Set E → ℕ → Type :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] P d =>
+  { C //
+    StrictMono C ∧
+      ∀ (i : Fin d),
+        (C i).Nonempty ∧
+          C i ⊂ P ∧ Convex ℝ (C i) ∧ IsExtreme ℝ P (C i) ∧ Module.finrank ℝ ↥(affineSpan ℝ (C i)).direction = ↑i }
+def Kalai.Hull.ordinaryCount : {E : Type} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Set E → ℕ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] P => Nat.card { S // S.Nonempty ∧ Convex ℝ S ∧ IsExtreme ℝ P S }
+def SixFlags.faceRank : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → {P : Set V} → Kalai.Hull.Faces P → ℕ :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] {P} x =>
+  if (↑x).Nonempty then Module.finrank ℝ ↥(affineSpan ℝ ↑x).direction + 1 else 0
+def SixFlags.ic : {V : Type} → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → Set V → ℕ → ℕ → ℕ :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] P i j =>
+  Nat.card { xy // SixFlags.faceRank xy.1 = i + 1 ∧ SixFlags.faceRank xy.2 = j + 1 ∧ xy.1 ≤ xy.2 }
+def SixFlags.Cubic.ConfigurationBound : Prop :=
+∀ {I E : Type} [inst : Fintype I] [inst_1 : AddCommGroup E] [inst_2 : Module ℝ E] [FiniteDimensional ℝ E] (v : I → E)
+  (h : E →ₗ[ℝ] ℝ),
+  (∀ (i : I), h (v i) = 1) →
+    (∀ (i : I), Kalai.Exposed.IsFace v {i}) →
+      Module.finrank ℝ ↥(Submodule.span ℝ (Set.range v)) = 6 →
+        {x | Kalai.Exposed.rank v x = 3}.card ≤ 4 * {x | Kalai.Exposed.rank v x = 2}.card
+def Six.constant : ℕ :=
+8978450801040000000
+def Seven.boundConstant : ℕ → ℕ :=
+fun C => 64 * (10368 * (2 * 4784128 * Six.constant * 179701 + 72 * (49 + 24 * C))) ^ 6
+def Seven.Borsuk : Prop :=
+∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J],
+  Fintype.card J < Fintype.card I →
+    ∀ (F : (I → ℝ) → J → ℝ),
+      ContinuousOn F (Metric.sphere 0 1) → (∀ a ∈ Metric.sphere 0 1, F (-a) = -F a) → ∃ a ∈ Metric.sphere 0 1, F a = 0
+def Seven.PartitionInput : ℕ → Prop :=
+fun C =>
+  ∀ (S : Finset Seven.Cut.P) (t : ℕ),
+    0 < t →
+      ∃ f cell,
+        f.deg ≤ t ∧
+          (∃ q, f.val q ≠ 0) ∧
+            (∀ (c : ℕ), {p ∈ S | f.val p ≠ 0 ∧ cell p = c}.card * t ^ 4 ≤ C * S.card) ∧
+              ∀ (a d : Seven.Cut.P) (s u : ℝ),
+                s < u →
+                  f.val (a + s • d) ≠ 0 →
+                    f.val (a + u • d) ≠ 0 →
+                      cell (a + s • d) ≠ cell (a + u • d) → ∃ v, s < v ∧ v < u ∧ f.val (a + v • d) = 0
+def Seven.kept : {L E : Type} →
+  [inst : Lattice L] →
+    [inst_1 : BoundedOrder L] →
+      [Fintype L] →
+        [inst_3 : AddCommGroup E] →
+          [inst_4 : Module ℝ E] → {g : Kalai.Grading L 8} → g.Realization E → Submodule ℝ E → L → Finset L :=
+fun {L E} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E] {g} r z T =>
+  {b ∈ Seven.under g 3 T | z ≤ SixFlags.Sweep.plane r b ∧ z ∈ Seven.linesAt r b}
+def Seven.denseRow : {L E : Type} →
+  [inst : Lattice L] →
+    [inst_1 : BoundedOrder L] →
+      [Fintype L] →
+        [inst_3 : AddCommGroup E] →
+          [inst_4 : Module ℝ E] → {g : Kalai.Grading L 8} → g.Realization E → Submodule ℝ E → L → Prop :=
+fun {L E} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E] {g} r z T =>
+  3 * ((Seven.under g 3 T).card + 3 * (Seven.badFacets r z T).card) ≤ 4 * (Seven.kept r z T).card
+structure Seven.Projection {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  {g : Kalai.Grading L 8} (r : g.Realization E) (z : Submodule ℝ E) : Type 1
+number of parameters: 10
+fields:
+  Seven.Projection.Q : Type
+  Seven.Projection.V : Type
+  Seven.Projection.lat : Lattice self.Q
+  Seven.Projection.bnd : BoundedOrder self.Q
+  Seven.Projection.finite : Fintype self.Q
+  Seven.Projection.add : AddCommGroup self.V
+  Seven.Projection.mod : Module ℝ self.V
+  Seven.Projection.fin : FiniteDimensional ℝ self.V
+  Seven.Projection.grading : Kalai.Grading self.Q 7
+  Seven.Projection.real : self.grading.Realization self.V
+  Seven.Projection.lift : self.Q ↪o L
+  Seven.Projection.rank : ∀ (x : self.Q),
+      g.rk (self.lift x) = self.grading.rk x + if z ≤ SixFlags.Sweep.plane r (self.lift x) then 1 else 0
+  Seven.Projection.descend : ∀ (x : L), z ≤ SixFlags.Sweep.plane r x → ∃ y, self.lift y = x
+  Seven.Projection.size : Fintype.card self.Q - 1 ≤ Fintype.card L - 1
+constructor:
+  Seven.Projection.mk {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+    {g : Kalai.Grading L 8} {r : g.Realization E} {z : Submodule ℝ E} (Q V : Type) [lat : Lattice Q]
+    [bnd : BoundedOrder Q] [finite : Fintype Q] [add : AddCommGroup V] [mod : Module ℝ V] [fin : FiniteDimensional ℝ V]
+    (grading : Kalai.Grading Q 7) (real : grading.Realization V) (lift : Q ↪o L)
+    (rank : ∀ (x : Q), g.rk (lift x) = grading.rk x + if z ≤ SixFlags.Sweep.plane r (lift x) then 1 else 0)
+    (descend : ∀ (x : L), z ≤ SixFlags.Sweep.plane r x → ∃ y, lift y = x)
+    (size : Fintype.card Q - 1 ≤ Fintype.card L - 1) : Seven.Projection r z
+Seven.partitionFour : Seven.PartitionInput (64 ^ 4)
+Seven.partition {L E : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+  {g : Kalai.Grading L 8} (r : g.Realization E) (A B : Finset L) (hA : ∀ x ∈ A, g.rk x = 4) (hB : ∀ b ∈ B, g.rk b = 3)
+  (N t C : ℕ) (na : A.card ≤ N) (nb : B.card ≤ N) (pt : 0 < t) (ht : N ≤ t ^ 6) (data : Seven.PartitionInput C) :
+  ∃ z,
+    (∀ x ∈ A, Module.finrank ℝ ↥(z x) = 1 ∧ z x ≤ SixFlags.Sweep.plane r x) ∧
+      ∑ x ∈ A, {b ∈ Seven.down B (fun x b => b ≤ x) x | ¬z x ≤ SixFlags.Sweep.plane r b}.card ≤ (49 + 24 * C) * N * t
+Seven.recovery {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  [FiniteDimensional ℝ E] {g : Kalai.Grading L 8} (r : g.Realization E) {T : L} (ht : g.rk T = 4) (z : Submodule ℝ E)
+  (rz : Module.finrank ℝ ↥z = 1) :
+  100 * ((Seven.under g 3 T).card - (Seven.kept r z T).card) ≤
+    1500 * (Seven.badFacets r z T).card + (Seven.under g 3 T).card
+Seven.project {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  [FiniteDimensional ℝ E] {g : Kalai.Grading L 8} (r : g.Realization E) (z : Submodule ℝ E)
+  (hz : Module.finrank ℝ ↥z = 1) (a c : L) (he : z = SixFlags.Sweep.plane r a ⊓ SixFlags.Sweep.plane r c) :
+  Seven.Projection r z
+Seven.projectedSides {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  [FiniteDimensional ℝ E] {g : Kalai.Grading L 8} {r : g.Realization E} {z : Submodule ℝ E} (P : Seven.Projection r z)
+  (Y : P.Q) (ry : P.grading.rk Y = 3) (hy : z ≤ SixFlags.Sweep.plane r (P.lift Y)) :
+  (Seven.under P.grading 2 Y).card ≤ (Seven.under g 3 (P.lift Y)).card + 3 * (Seven.badFacets r z (P.lift Y)).card
+Seven.selectedSides {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  [FiniteDimensional ℝ E] {g : Kalai.Grading L 7} (r : g.Realization E) (A B : Finset L) (R : L → L → Prop)
+  (hA : ∀ x ∈ A, g.rk x = 3) (hB : ∀ a ∈ B, g.rk a = 2) (ord : ∀ (x a : L), R x a → a ≤ x)
+  (dense : ∀ x ∈ A, 3 * (Seven.under g 2 x).card ≤ 4 * (Seven.down B R x).card) :
+  (Seven.edgeSet A B R).card ^ 5 ≤ 4784128 * (B.card + A.card) ^ 6
+Seven.oneGroup {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  [FiniteDimensional ℝ E] {g : Kalai.Grading L 8} (r : g.Realization E) (p : SixFlags.PolygonInequality)
+  (z : Submodule ℝ E) (A : Finset L) (ha : ∀ T ∈ A, g.rk T = 4 ∧ z ≤ SixFlags.Sweep.plane r T)
+  (rz : Module.finrank ℝ ↥z = 1) :
+  Seven.groupCount r z A ≤ Six.constant * (Fintype.card L - 1) ∧
+    Seven.groupCount r z A ^ 5 ≤ 4784128 * Seven.groupSize r z A ^ 6
+Seven.groupBudget {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  {g : Kalai.Grading L 8} (r : g.Realization E) (Z : L → Submodule ℝ E) :
+  ∑ z ∈ Finset.image Z (Seven.layer g 4), Seven.groupSize r z ({T ∈ Seven.layer g 4 | Z T = z}) ≤
+    179701 * (Fintype.card L - 1)
+Seven.flagReduction {L E : Type} [Lattice L] [BoundedOrder L] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+  [Fintype L] {g : Kalai.Grading L 8} (r : g.Realization E) (p : SixFlags.PolygonInequality)
+  (three : ∀ T ∈ Seven.layer g 4, (Seven.under g 2 T).card ≤ 3 * (Seven.under g 3 T).card) :
+  g.flags ≤ 10368 * ∑ T ∈ Seven.layer g 4, (Seven.under g 3 T).card
+Seven.realized {L E : Type} [Lattice L] [BoundedOrder L] [Fintype L] [AddCommGroup E] [Module ℝ E]
+  [FiniteDimensional ℝ E] {g : Kalai.Grading L 8} (r : g.Realization E) (p : SixFlags.PolygonInequality) {C : ℕ}
+  (cut : Seven.PartitionInput C) :
+  (∑ T ∈ Seven.layer g 4, (Seven.under g 3 T).card) ^ 6 ≤ Seven.boundConstant C * (Fintype.card L - 1) ^ 7 ∧
+    g.flags ^ 6 ≤ Seven.boundConstant C * (Fintype.card L - 1) ^ 7
+Seven.convexSeven (p : SixFlags.Cubic.ConfigurationBound) {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {P : Set V} (poly : ∃ W, P = (convexHull ℝ) ↑W)
+  (dim : Module.finrank ℝ ↥(affineSpan ℝ P).direction = 7) :
+  SixFlags.ic P 2 3 ^ 6 ≤ Seven.boundConstant (64 ^ 4) * Kalai.Hull.ordinaryCount P ^ 7 ∧
+    Nat.card (Kalai.Hull.ProperFlags P 7) ^ 6 ≤ Seven.boundConstant (64 ^ 4) * Kalai.Hull.ordinaryCount P ^ 7
+'TauCeti.flag_tucker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.lattice_tucker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.borsuk_ulam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.borsuk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFlags.linear_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFlags.Cubic.polygon_of_configuration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.halfspaceOfBorsuk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.polynomialBisect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.partitionOfBisection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.partitionFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Cut.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Cut.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Cut.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.selective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.sectionEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.countMeeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.lemmaTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.selectedSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.vertexMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.supportingFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.projectedSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.sixCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.flagReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.oneGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.groupBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.toPolytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.convexSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked 44 axiom reports.
+replaying geometry.Corners
+replaying geometry.Figure
+replaying extremal.SixRows
+replaying extremal.SixFlags
+replaying extremal.Triangulate
+replaying extremal.Sweep
+replaying extremal.TotalCost
+replaying extremal.Euler
+replaying extremal.CellFlags
+replaying extremal.Penalties
+replaying extremal.SixTree
+replaying extremal.Cone
+replaying Walk
+replaying Topology
+replaying TauCeti.Combinatorics.Tucker.Lattice
+replaying TauCeti.Combinatorics.Tucker.Flag
+replaying TauCeti.Topology.BorsukUlam
+replaying Tangent
+replaying Six.Figures
+replaying Six.Geometric
+replaying Six.Channels
+replaying Six.Zero
+replaying Six.Balance
+replaying Six.Matching
+replaying Six.Local.SixDefs
+replaying Six.Local.SixObstruction
+replaying Six.Local.SixCells
+replaying Six.Local.SixPolygon
+replaying Six.Local.SixCombine
+replaying Six.Local.SixTriangle
+replaying Six.Local.SixReach
+replaying Six.Local.SixDegree
+replaying Six.Local.SixCount
+replaying Six.Exact
+replaying Six.Pressure
+replaying Six.Inputs
+replaying Six.Residual
+replaying Six.Sums
+replaying Six.Accounting
+replaying Six.Census
+replaying Six.Exposure
+replaying Six.Polygon
+replaying Sides
+replaying Selected
 replaying Section
-replaying Group
+replaying Sandwich
+replaying Recovery
+replaying Projection
+replaying Polytope
+replaying Planar
+replaying Peel
+replaying Partition
 replaying Main
 replaying Lower
-replaying Peel
-replaying Count
-replaying Walk
-replaying Geometry
-replaying extremal.Cone
+replaying Lift
 replaying Kalai.Finite
 replaying Kalai.Geometric
 replaying Kalai.RealSupport
 replaying Kalai.Realization
+replaying Kalai.Entropy
+replaying Kalai.Marking
 replaying Kalai.Exposed
 replaying Kalai.Diamond
+replaying Kalai.CutReverse
+replaying Kalai.Cuts
 replaying Kalai.Extremes
+replaying Kalai.Hull
+replaying Intrinsic
+replaying Intersections
+replaying Group
+replaying Geometry
+replaying FlagReduction
+replaying Five.Sparse
+replaying Five.Band
+replaying Five.Mids
+replaying Five.Flags
+replaying Five.Intrinsic
+replaying Five.Cuts
+replaying Five.Main
+replaying Final
+replaying DualMarks
+replaying Descend
+replaying Count
+replaying Corners
+replaying Borsuk
+replaying Bisect
+replaying Audit
 Kernel replay passed

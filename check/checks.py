@@ -1,4 +1,4 @@
-"""Exact low-dimensional tests for the walk and section counts. No packages needed."""
+"""Exact tests for walks, sections and quotient polygons. No packages needed."""
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations, product
@@ -114,6 +114,52 @@ def test(n, partial):
     span.cache_clear()
 
 
+
+def det(rows):
+    if not rows:
+        return 1
+    return sum((-1)**i * x * det([r[:i]+r[i+1:] for r in rows[1:]])
+               for i, x in enumerate(rows[0]) if x)
+
+
+def projection(n, z):
+    """Project a prism along z. Enumerate supporting planes through z,
+    independently of the facet recovery rule. A side of the quotient
+    comes from a plane containing z and two independent images.
+    """
+    ends = [tuple((1, t, t*t, h) for t in range(n)) for h in (0, 1)]
+    points = ends[0] + ends[1]
+    walls = [frozenset(row) for row in ends]
+    walls += [frozenset(row[j] for row in ends for j in (i-1, i)) for i in range(n)]
+    edges = {a & b for a, b in combinations(walls, 2) if len(a & b) == 2}
+    assert len(edges) == 3*n
+    good = {b for b in walls if len(span(z, *sorted(b))) == 3}
+    bad = set(walls) - good
+    kept = {b for b in good if len(b) <= 600 and
+            sum(len(span(z, *sorted(e))) == 2 for e in edges if e <= b) >= 2}
+    assert kept and 100*(len(walls)-len(kept)) <= 1500*len(bad)+len(walls)
+
+    lifts = set()
+    for a, b in combinations(points, 2):
+        if len(span(z, a, b)) < 3:
+            continue
+        signs = {p: det([z, a, b, p]) for p in points}
+        if min(signs.values()) >= 0 or max(signs.values()) <= 0:
+            lifts.add(frozenset(p for p in points if signs[p] == 0))
+    assert good <= lifts
+    for e in lifts - good:
+        assert e in edges
+        assert len([b for b in bad if e <= b]) == 2
+    assert len(lifts - good) <= 3*len(bad)
+    dense = 4*len(kept) >= 3*(len(walls)+3*len(bad))
+    if dense:
+        assert 4*len(kept) >= 3*len(lifts)
+    else:
+        assert len(kept) <= 3*(len(walls)-len(kept)+3*len(bad))
+    print(n, z, len(good), len(kept), len(lifts), len(lifts-good), dense)
+    span.cache_clear()
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit("Assertions must be enabled")
@@ -124,4 +170,10 @@ if __name__ == '__main__':
     assert 64*292*4**4 == 4784128 >= 16**5
     assert 600*599//2 + 1 == 179701
     assert 2*432*4*3 == 10368
+    print("prism kernel good kept sides extra dense")
+    for n in (3, 4, 16, 32):
+        projection(n, (1, 0, 0, 0))  # A vertex collapses to zero.
+        projection(n, (0, 0, 0, 1))  # The vertical point at infinity.
+    projection(4, (2, 3, 3, 0))  # Two disjoint base sides meet outside the prism.
+    projection(4, (0, 1, 3, 0))  # Parallel opposite edges of the base.
     print("All checks passed.")

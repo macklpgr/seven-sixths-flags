@@ -6,7 +6,10 @@ authors:
   - family-names: Grenfell
     given-names: Mack
     orcid: https://orcid.org/0009-0009-6690-5121
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-29
-license: MIT
+license:
+  - MIT
+  - Apache-2.0
+  - CC-BY-4.0
 repository-code: https://github.com/macklpgr/seven-sixths-flags
