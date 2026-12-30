@@ -1,20 +1,16 @@
 Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-Building Kalai.Finite
-Building Kalai.Realization
+Building Six.Pressure
+Building Six.Balance
+Building Six.Inputs
 Building Kalai.Exposed
 Building Kalai.Extremes
+Building Kalai.Finite
 Building Kalai.Diamond
-Building Kalai.Geometric
-Building Kalai.RealSupport
-Building extremal.Cone
-Building Geometry
-Building Walk
-Building Count
-Building Lower
-Building Peel
-Building Main
 Building geometry.Corners
 Building Five.Sparse
+Building Kalai.Realization
+Building Kalai.Geometric
+Building Kalai.RealSupport
 Building Five.Mids
 Building Five.Band
 Building geometry.Figure
@@ -25,44 +21,57 @@ Building Five.Main
 Building Five.Intrinsic
 Building extremal.SixFlags
 Building extremal.SixTree
+Building extremal.SixRows
+Building Six.Census
+Building Six.Local.SixDefs
+Building extremal.Cone
+Building extremal.Sweep
+Building Six.Sums
+Building Six.Local.SixCells
+Building Six.Accounting
+Building Six.Local.SixTriangle
+Building Six.Local.SixCount
+Building extremal.Euler
+Building Six.Matching
+Building Six.Zero
+Building Kalai.Marking
+Building Kalai.Entropy
+Building Kalai.Cuts
+Building Kalai.CutReverse
+Building extremal.CellFlags
+Building Six.Exact
+Building extremal.Penalties
+Building extremal.TotalCost
+Building Six.Figures
+Building geometry.Excess
+Building Five.Sharp
+Building Six.Channels
+Building extremal.Triangulate
+Building Six.Local.SixDegree
+Building Six.Local.SixPolygon
+Building Six.Local.SixObstruction
+Building Six.Local.SixReach
+'SixFlags.Local.local_flag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Six.Local.SixCombine
+'SixFlags.linear_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFlags.six_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Six.Polygon
+Building Six.Residual
+Building Six.Exposure
+Building Six.Geometric
+Building Six.Homogeneous
+Building Geometry
+Building Walk
+Building Count
+Building Lower
+Building Peel
+Building Main
 Building Planar
 Building DualMarks
 Building Projection
 Building Sides
 Building Recovery
 Building Lift
-Building Six.Pressure
-Building extremal.SixRows
-Building Six.Local.SixDefs
-Building Six.Local.SixCells
-Building Six.Local.SixTriangle
-Building Six.Local.SixCount
-Building Six.Local.SixDegree
-Building Six.Local.SixPolygon
-Building Six.Local.SixObstruction
-Building Kalai.Marking
-Building Kalai.Entropy
-Building Kalai.Cuts
-Building Kalai.CutReverse
-Building Six.Local.SixReach
-'SixFlags.Local.local_flag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building Six.Balance
-Building Six.Inputs
-Building Six.Census
-Building extremal.Sweep
-Building Six.Sums
-Building Six.Accounting
-Building extremal.Euler
-Building Six.Matching
-Building Six.Zero
-Building extremal.CellFlags
-Building Six.Exact
-Building extremal.Penalties
-Building extremal.TotalCost
-Building Six.Figures
-Building Six.Local.SixCombine
-'SixFlags.linear_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SixFlags.six_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building FlagReduction
 Building Group
 Building Section
@@ -71,12 +80,6 @@ Building Intersections
 Building Corners
 Building Selected
 Building Descend
-Building Six.Channels
-Building extremal.Triangulate
-Building Six.Polygon
-Building Six.Residual
-Building Six.Exposure
-Building Six.Geometric
 Building Intrinsic
 Building Tangent
 Building Partition
@@ -89,7 +92,7 @@ Building TauCeti.Topology.BorsukUlam
 Building Topology
 Building Polytope
 Building Audit
-Built 87 modules from source.
+Built 90 modules from source.
 def Seven.edgeSet : {L : Type} → Finset L → Finset L → (L → L → Prop) → Finset (L × L) :=
 fun {L} A B R => {p ∈ A ×ˢ B | R p.1 p.2}
 structure Kalai.Grading.Realization.{u_1, u_2} {L : Type u_1} [Lattice L] [BoundedOrder L] {r : ℕ}
@@ -202,7 +205,7 @@ def SixFlags.Cubic.ConfigurationBound : Prop :=
       Module.finrank ℝ ↥(Submodule.span ℝ (Set.range v)) = 6 →
         {x | Kalai.Exposed.rank v x = 3}.card ≤ 4 * {x | Kalai.Exposed.rank v x = 2}.card
 def Six.constant : ℕ :=
-8978450801040000000
+100000000000000000
 def Seven.boundConstant : ℕ → ℕ :=
 fun C => 64 * (10368 * (2 * 4784128 * Six.constant * 179701 + 72 * (49 + 24 * C))) ^ 6
 def Seven.Borsuk : Prop :=
@@ -346,8 +349,28 @@ Seven.convexSeven (p : SixFlags.Cubic.ConfigurationBound) {V : Type} [NormedAddC
 'Seven.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Seven.toPolytope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Seven.convexSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SixFlags.fc : {V : Type} → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → Set V → ℕ → ℕ :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] P i => Nat.card { x // SixFlags.faceRank x = i + 1 }
+def SixFlags.FivePolygons : Prop :=
+∀ {V : Type} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] {P : Set V},
+  (∃ W, P = (convexHull ℝ) ↑W) →
+    Module.finrank ℝ ↥(affineSpan ℝ P).direction = 5 → SixFlags.fc P 2 ≤ 4 * SixFlags.fc P 1
+SixFlags.Cubic.configuration_iff : SixFlags.Cubic.ConfigurationBound ↔ SixFlags.FivePolygons
+SixFlags.six_of_five_polygons (b : SixFlags.FivePolygons) {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {P : Set V} (poly : ∃ W, P = (convexHull ℝ) ↑W)
+  (dim : Module.finrank ℝ ↥(affineSpan ℝ P).direction = 6) :
+  Nat.card (Kalai.Hull.ProperFlags P 6) ≤ 10 ^ 17 * Kalai.Hull.ordinaryCount P
+Seven.convexSevenOfFive (p : SixFlags.FivePolygons) {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {P : Set V} (poly : ∃ W, P = (convexHull ℝ) ↑W)
+  (dim : Module.finrank ℝ ↥(affineSpan ℝ P).direction = 7) :
+  SixFlags.ic P 2 3 ^ 6 ≤ Seven.boundConstant (64 ^ 4) * Kalai.Hull.ordinaryCount P ^ 7 ∧
+    Nat.card (Kalai.Hull.ProperFlags P 7) ^ 6 ≤ Seven.boundConstant (64 ^ 4) * Kalai.Hull.ordinaryCount P ^ 7
+'SixFlags.Cubic.configuration_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixFlags.six_of_five_polygons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.convexSevenOfFive' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Checked 44 axiom reports.
+Checked 47 axiom reports.
+replaying geometry.Excess
 replaying geometry.Corners
 replaying geometry.Figure
 replaying extremal.SixRows
@@ -381,6 +404,7 @@ replaying Six.Local.SixTriangle
 replaying Six.Local.SixReach
 replaying Six.Local.SixDegree
 replaying Six.Local.SixCount
+replaying Six.Homogeneous
 replaying Six.Exact
 replaying Six.Pressure
 replaying Six.Inputs
@@ -424,6 +448,7 @@ replaying Five.Sparse
 replaying Five.Band
 replaying Five.Mids
 replaying Five.Flags
+replaying Five.Sharp
 replaying Five.Intrinsic
 replaying Five.Cuts
 replaying Five.Main

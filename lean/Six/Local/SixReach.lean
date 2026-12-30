@@ -2,7 +2,7 @@ import Six.Local.SixObstruction
 import Kalai.CutReverse
 import Mathlib.Tactic.Ring
 
-/-! Every full flag of a graded lattice of rank seven lies within five
+/-! Every full flag of a graded lattice of rank seven lies within four
 moves of a three-dimensional cell whose exactness test fails. -/
 noncomputable section
 open scoped Classical
@@ -189,18 +189,24 @@ lemma cross (s : Safe g v z h (n+2)) (ht : t ∈ slice g v 3 z) :
   obtain ⟨u,u1,u2,u5,u6⟩ := extend rv rw rh (mem.mpr ⟨re,ve,et.trans tw⟩) wh
   exact ⟨u,u1,u5,u6,stepV hk (k1.trans u1.symm) (k2.trans u2.symm) (k6.trans u6.symm)⟩
 
-lemma inspect (s : ∀ z ∈ slice g t 5 h, Safe g v z h (n+1)) : Clean g v t h := by
-  intro z hz
-  obtain ⟨f,rfl,rfl,rfl,hf⟩ := s z hz
-  refine ⟨(good hf).2,?_⟩
+/-- A move in the current facet reaches each endpoint of t. A second
+move there reaches each incident facet, which is all the test uses. -/
+lemma inspect (s : Safe g v z h (n+2)) (ht : t ∈ slice g v 3 z) : Clean g v t h := by
+  intro w hw
+  obtain ⟨k,k1,k5,k6,hk⟩ := cross s ht w hw
+  have fac := (good hk).2
+  rw [k1,k5] at fac
+  refine ⟨fac,?_⟩
   intro e he
-  obtain ⟨k,k1,k2,k5,k6⟩ := extend (f.rank (by decide)) (f.rank (by decide))
-    (f.rank (by decide)) he (f.mono (by decide))
-  have e := (good (stepZ hf k1.symm k5.symm k6.symm)).1
-  rw [k2,k6] at e
-  exact e
+  obtain ⟨f,rfl,rfl,rfl,hf⟩ := s
+  obtain ⟨re,ve,et⟩ := mem.mp he
+  obtain ⟨u,u1,u2,u5,u6⟩ := extend (f.rank (by decide)) (f.rank (by decide))
+    (f.rank (by decide)) (mem.mpr ⟨re,ve,et.trans (mem.mp ht).2.2⟩) (f.mono (by decide))
+  have ex := (good (stepZ hf u1.symm u5.symm u6.symm)).1
+  rw [u2,u6] at ex
+  exact ex
 
-theorem within_five (f : g.Flag) : f ∈ near g 5 := by
+theorem within_four (f : g.Flag) : f ∈ near g 4 := by
   by_contra hf
   have rv := f.rank (show 1≤7 by decide)
   have rz := f.rank (show 5≤7 by decide)
@@ -208,20 +214,23 @@ theorem within_five (f : g.Flag) : f ∈ near g 5 := by
   obtain ⟨t,ht⟩ := card_pos.mp (show 0 < ((slice g (f.get 1) 3 (f.get 5)).filter (P g)).card by
     rw [contains_mark (good hf).2 rv rz]; decide)
   obtain ⟨ht,pt⟩ := mem_filter.mp ht
-  have s : Safe g (f.get 1) (f.get 5) (f.get 6) 5 := ⟨f,rfl,rfl,rfl,hf⟩
-  have h1 := cross s ht
+  have s : Safe g (f.get 1) (f.get 5) (f.get 6) 4 := ⟨f,rfl,rfl,rfl,hf⟩
   obtain ⟨rt,vt,tz⟩ := mem.mp ht
   exact obstruction rv rh (mem.mpr ⟨rt,vt,tz.trans (f.mono (by decide))⟩)
-    pt (inspect h1) (fun z hz _ hb _ => inspect (cross (h1 z hz) hb))
+    pt (inspect s ht) (fun z hz _ hb _ => inspect (cross s ht z hz) hb)
+
+theorem within_five (f : g.Flag) : f ∈ near g 5 := by
+  by_contra hf
+  exact stepZ hf (k:=f) rfl rfl rfl (within_four f)
 
 theorem local_flag_bound (g : Grading L 7) :
     g.flags ≤ (univ.filter (fun c : g.Flag => ¬Exact g (c.get 2) (c.get 6) ∨
-      ¬Exact g.dual (toDual (c.get 5)) (toDual (c.get 1)))).card * 62350352785 := by
-  have n := nearBound g 5
-  rw [show (∑ j ∈ range (5+1), (144:ℕ)^j) = 62350352785 by decide] at n
+      ¬Exact g.dual (toDual (c.get 5)) (toDual (c.get 1)))).card * 432988561 := by
+  have n := nearBound g 4
+  rw [show (∑ j ∈ range (4+1), (144:ℕ)^j) = 432988561 by decide] at n
   unfold Grading.flags
   rw [← card_univ]
-  exact (card_le_card (fun f _ => within_five f)).trans n
+  exact (card_le_card (fun f _ => within_four f)).trans n
 
 end SixFlags.Local
 #print axioms SixFlags.Local.local_flag_bound

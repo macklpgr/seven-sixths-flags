@@ -1,3 +1,4 @@
+import Six.Homogeneous
 import Descend
 import Intrinsic
 import Bisect
@@ -120,5 +121,15 @@ theorem convexSeven (p : SixFlags.Cubic.ConfigurationBound)
     (Nat.card (ProperFlags P 7))^6 ≤ boundConstant (64^4)*(ordinaryCount P)^7 :=
   toPolytope _ (fun r => realized r (SixFlags.Cubic.polygon_of_configuration p)
     partitionFour) poly dim
+
+/-- Both the hypothesis and the conclusion use ordinary finite convex hulls.
+The six-dimensional factor in boundConstant is now 10^17. -/
+theorem convexSevenOfFive (p : SixFlags.FivePolygons)
+    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {P : Set V} (poly : ∃ W : Finset V, P = convexHull ℝ (W : Set V))
+    (dim : finrank ℝ (affineSpan ℝ P).direction = 7) :
+    (SixFlags.ic P 2 3)^6 ≤ boundConstant (64^4)*(ordinaryCount P)^7 ∧
+    (Nat.card (ProperFlags P 7))^6 ≤ boundConstant (64^4)*(ordinaryCount P)^7 :=
+  convexSeven (SixFlags.Cubic.configuration_iff.mpr p) poly dim
 
 end Seven

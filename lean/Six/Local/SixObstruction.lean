@@ -49,8 +49,7 @@ lemma unchosenFacet (rv : g.rk v = 1) (rh : g.rk h = 6) (ht : t ∈ slice g v 3 
   have sz := starSize rt rh th pt
   obtain ⟨a,b,ne,eq⟩ := card_eq_two.mp (two vt (g:=g) (i:=2) (by omega) rt)
   obtain ⟨w,hw⟩ := card_pos.mp (show 0 < (slice g t 5 h).card by rw [sz]; decide)
-  have ch (e) (he : e ∈ slice g v 2 t) := (c _ hw).2 e
-    (mem.mpr ⟨(mem.mp he).1,(mem.mp he).2.1,(mem.mp he).2.2.trans (mem.mp hw).2.1⟩)
+  have ch (e) (he : e ∈ slice g v 2 t) := (c _ hw).2 e he
   have ha : a ∈ slice g v 2 t := by rw [eq]; simp
   have hb : b ∈ slice g v 2 t := by rw [eq]; simp
   have ta : t ∈ slice g a 3 h := mem.mpr ⟨rt,(mem.mp ha).2.2,th⟩
@@ -83,7 +82,7 @@ lemma longAt (rv : g.rk v = 1) (rh : g.rk h = 6) (ht : t ∈ slice g v 3 h)
   obtain ⟨e,he,ec⟩ := not_forall.mp (noDouble rv rh ht pt c hw) |>.imp fun e h =>
     show e ∈ slice g v 2 t ∧ ¬cut g e w by simpa [and_assoc] using h
   obtain ⟨re,ve,et⟩ := mem.mp he
-  have ch := (c w hw).2 e (mem.mpr ⟨re,ve,et.trans (mem.mp hw).2.1⟩)
+  have ch := (c w hw).2 e he
   obtain ⟨z,hz,cz⟩ := ch.opposite t (mem.mpr ⟨rt,et,th⟩) pt
   have zw : z ≠ w := fun eq => ec (eq ▸ cz)
   have seteq : insert w (slice g r 5 h) = slice g t 5 h :=

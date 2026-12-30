@@ -82,7 +82,7 @@ theorem six_of_cubics (hl : CubicSurjectivity)
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {P : Set V} (poly : ∃ W : Finset V, P = convexHull ℝ (W : Set V))
     (dim : finrank ℝ (affineSpan ℝ P).direction = 6) :
-    Nat.card (ProperFlags P 6) ≤ 8978450801040000000 * ordinaryCount P :=
+    Nat.card (ProperFlags P 6) ≤ 100000000000000000 * ordinaryCount P :=
   six_of_five (polygons_of_cubics hl) poly dim
 
 end SixFlags

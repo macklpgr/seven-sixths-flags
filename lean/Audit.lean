@@ -79,3 +79,11 @@ import Polytope
 #print axioms Seven.realized
 #print axioms Seven.toPolytope
 #print axioms Seven.convexSeven
+#print SixFlags.fc
+#print SixFlags.FivePolygons
+#check SixFlags.Cubic.configuration_iff
+#check SixFlags.six_of_five_polygons
+#check Seven.convexSevenOfFive
+#print axioms SixFlags.Cubic.configuration_iff
+#print axioms SixFlags.six_of_five_polygons
+#print axioms Seven.convexSevenOfFive

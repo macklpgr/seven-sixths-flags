@@ -30,13 +30,17 @@ Compare with [the recorded output](check/output.txt). The program constructs pro
 
 ## Lean verification
 
+This development branch checks the same argument against [flags-and-faces v1.2.0](https://github.com/macklpgr/flags-and-faces/releases/tag/v1.2.0). The PDF and release links above belong to [the published edition](https://github.com/macklpgr/seven-sixths-flags/tree/v1.1.0), which used the earlier dependency. The exponent and the missing inequality have not changed.
+
+[Seven.convexSevenOfFive](lean/Polytope.lean) takes the ordinary convex hull statement [SixFlags.FivePolygons](lean/Six/Homogeneous.lean). The imported theorem `SixFlags.Cubic.configuration_iff` proves the equivalence to the homogeneous version. Both the ordinary and the homogeneous theorems here use $C_6=10^{17}$.
+
 [Seven.convexSeven](lean/Polytope.lean) starts with a finite convex hull of affine dimension seven in a finite-dimensional real normed space. It proves
 
 $$ f_{23}^6 \le K N^7 \qquad\text{and}\qquad F^6 \le K N^7, $$
 
 where $K$ is `Seven.boundConstant (64^4)`. The ambient dimension can exceed seven. The definition of $N$ includes the whole polytope and excludes the empty face.
 
-**One mathematical hypothesis remains.** [SixFlags.Cubic.ConfigurationBound](lean/Six/Exposure.lean) says that every finite configuration of exposed vertices at height one spanning six linear dimensions has at most four times as many exposed rank-three faces as rank-two faces. In affine terms this is $f_2\le 4f_1$ for five-polytopes. The [written proof](https://github.com/macklpgr/flags-and-faces/blob/v1.1.0/paper/main.pdf) is the all-polygons case of Theorem 3. The formal proof uses the inequality both for the edge figures and in the six-dimensional theorem. Its six-dimensional constant is $8{,}978{,}450{,}801{,}040{,}000{,}000$, larger than the $10^{17}$ used on paper.
+**One mathematical hypothesis remains.** [SixFlags.Cubic.ConfigurationBound](lean/Six/Exposure.lean) says that every finite configuration of exposed vertices at height one spanning six linear dimensions has at most four times as many exposed rank-three faces as rank-two faces. In affine terms this is $f_2\le 4f_1$ for five-polytopes. The [written proof](https://github.com/macklpgr/flags-and-faces/blob/v1.1.0/paper/main.pdf) is the all-polygons case of Theorem 3. The formal proof uses the inequality both for the edge figures and in the six-dimensional theorem.
 
 The [first version](https://github.com/macklpgr/seven-sixths-flags/releases/tag/v1.0.0) ended at the counting hypotheses of [Seven.sevenSixths](lean/Final.lean). Version 1.1.0 constructs the data and proves those hypotheses.
 
@@ -55,9 +59,9 @@ lake exe cache get
 python3 -B verify.py
 ```
 
-The [manifest](lean/lake-manifest.json) pins Mathlib. The script compiles the 87 modules in the import closure into a fresh directory, prints definitions and statements, checks 44 axiom reports and then runs `leanchecker` on the rebuilt modules. The [recorded output](lean/audit-output.txt) separates the axiom reports from kernel replay. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The five-dimensional inequality is an explicit argument of the theorem.
+The [manifest](lean/lake-manifest.json) pins Mathlib. The script compiles the 90 modules in the import closure into a fresh directory, prints definitions and statements, checks 47 axiom reports and then runs `leanchecker` on the rebuilt modules. The [recorded output](lean/audit-output.txt) separates the axiom reports from kernel replay. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The five-dimensional inequality is an explicit argument of the theorem.
 
-The modules in `lean/Kalai`, `lean/Five`, `lean/Six`, `lean/geometry` and `lean/extremal` come from [flags-and-faces at e3f4c86](https://github.com/macklpgr/flags-and-faces/tree/e3f4c868ffda933abaf38ad426de3c35ace6011e/lean) under the MIT licence. The [Tau Ceti contributors’ proof of Borsuk–Ulam](lean/TauCeti/README.md) is adapted from revision `3b8e3a1` under [Apache 2.0](lean/TauCeti/LICENSE).
+The modules in `lean/Kalai`, `lean/Five`, `lean/Six`, `lean/geometry` and `lean/extremal` come from [flags-and-faces at 268acd8](https://github.com/macklpgr/flags-and-faces/tree/268acd812f71c81277f132ec465f9571812d65b7/lean) under the MIT licence. The [Tau Ceti contributors’ proof of Borsuk–Ulam](lean/TauCeti/README.md) is adapted from revision `3b8e3a1` under [Apache 2.0](lean/TauCeti/LICENSE).
 
 ## Authorship and review
 

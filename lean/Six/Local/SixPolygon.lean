@@ -133,9 +133,10 @@ lemma lengthLower (cz : Facet g v z) (rv : g.rk v = 1) (rz : g.rk z = 5)
   have := card_filter_add_card_filter_not (s:=slice g v 3 r) (fun u => cut g u z)
   omega
 
-/-- The local hypotheses actually used at a marked edge of H/v. -/
+/-- At a marked edge we use the incident facets, and the vertex figures
+at its two endpoints. No other vertex figure of those facets is needed. -/
 def Clean (g : Grading L 7) (v t h : L) : Prop :=
-  ∀ z ∈ slice g t 5 h, Facet g v z ∧ ∀ e ∈ slice g v 2 z, Exact g e h
+  ∀ z ∈ slice g t 5 h, Facet g v z ∧ ∀ e ∈ slice g v 2 t, Exact g e h
 
 lemma noDouble (rv : g.rk v = 1) (rh : g.rk h = 6) (ht : t ∈ slice g v 3 h)
     (pt : P g t) (c : Clean g v t h) (hz : z ∈ slice g t 5 h) :
@@ -151,7 +152,7 @@ lemma noDouble (rv : g.rk v = 1) (rh : g.rk h = 6) (ht : t ∈ slice g v 3 h)
   have hw' : w ∈ slice g t 5 h := mem.mpr ⟨rw,tr.trans rw',wh⟩
   have none (e) (he : e ∈ slice g v 2 t) : ¬cut g e w := by
     obtain ⟨re,ve,et⟩ := mem.mp he
-    have ch := (c z hz).2 e (mem.mpr ⟨re,ve,et.trans tz⟩)
+    have ch := (c z hz).2 e he
     intro ce
     exact ne (winner ch re rh (mem.mpr ⟨rt,et,th⟩) pt hw' hz ce (both e he))
   have upper := lengthUpper (c w hw').1 rv rw (mem.mpr ⟨rr,vt.trans tr,rw'⟩)

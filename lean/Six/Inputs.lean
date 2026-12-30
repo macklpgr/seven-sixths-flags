@@ -21,4 +21,4 @@ def Census.totals {α γ : Type} {x : Six.Table α} {y : Six.Table γ} {N I : �
 
 end SixFlags
 
-def Six.constant : ℕ := 8978450801040000000
+def Six.constant : ℕ := 100000000000000000
