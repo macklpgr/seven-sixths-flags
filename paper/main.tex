@@ -6,15 +6,14 @@
 \usepackage{amsmath,amssymb,microtype,booktabs,fancyhdr,xcolor}
 \usepackage[unicode=true,colorlinks=true]{hyperref}
 \definecolor{ink}{HTML}{242424}
-\definecolor{teal}{HTML}{24534C}
 \definecolor{graytext}{HTML}{494949}
 \hypersetup{pdftitle={A seven-sixths bound for flags of seven-polytopes},
-pdfauthor={Mack Grenfell},linkcolor=teal,citecolor=teal,urlcolor=teal}
+pdfauthor={Mack Grenfell},linkcolor=ink,citecolor=ink,urlcolor=ink}
 \newcommand{\R}{\mathbb R}
 \newcommand{\F}{\mathcal F}
-\newcommand{\sect}[2]{\par\addvspace{11pt}\noindent\if\relax\detokenize{#1}\relax\else{\large\bfseries\color{teal}#1\quad}\fi{\large\bfseries #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\sect}[2]{\par\addvspace{11pt}\noindent\if\relax\detokenize{#1}\relax\else{\large\bfseries\color{ink}#1\quad}\fi{\large\bfseries #2}\par\nobreak\smallskip\noindent\ignorespaces}
 \newcommand{\tagline}[1]{\par\addvspace{7pt}\noindent\textbf{#1}\quad\ignorespaces}
-\newcommand{\titleline}[2]{\noindent{\color{teal}\small\scshape #1}\par\vspace{5pt}\noindent{\LARGE\bfseries #2}\par\vspace{10pt}\noindent\ignorespaces}
+\newcommand{\titleline}[2]{\noindent{\color{ink}\small\scshape #1}\par\vspace{5pt}\noindent{\LARGE\bfseries #2}\par\vspace{10pt}\noindent\ignorespaces}
 \newcommand{\stopproof}{\hfill$\square$}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\color{graytext}\small\itshape A seven-sixths bound for flags of seven-polytopes}
@@ -31,7 +30,7 @@ pdfauthor={Mack Grenfell},linkcolor=teal,citecolor=teal,urlcolor=teal}
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{18.5}{23}\selectfont\bfseries A seven-sixths bound for flags of seven-polytopes\par}
 \vspace{9pt}
-{\color{graytext}Mack Grenfell\hfill Version 1.1.0\quad 29 December 2026\par}
+{\color{graytext}Mack Grenfell\hfill Version 1.2.0\quad 30 December 2026\par}
 \vspace{12pt}
 \small\textbf{Abstract.}
 We bound the number of complete flags of any convex seven-polytope with $N$ nonempty faces by $O(N^{7/6})$. We use four-step walks in the face lattice to count incidences away from a partitioning hypersurface. On the hypersurface, tangent hyperplanes identify groups of incidences that descend to dimension six. A count in four-dimensional sections controls their total contribution.\par
@@ -186,11 +185,11 @@ Together with (2) and the bound on $b$ this gives the theorem.\stopproof
 The proof still pays a superlinear cost on the polynomial partition and within the projected groups. In particular, a bound for each $N(Q_z)$ separately gives no linear bound for their sum. Many other faces of $P$ can survive in several projections. A strategy for a linear bound has to account for this reuse and for configurations with no large groups.
 
 \sect{}{What Lean checks}
-The \href{https://github.com/macklpgr/seven-sixths-flags/tree/v1.1.0/lean}{formal proof} starts with a finite convex hull of affine dimension seven, even in a larger ambient space. The declaration \texttt{Seven.convexSeven} bounds both $f_{23}^6$ and $\F^6$ by an explicit absolute constant times $N^7$. It has one mathematical hypothesis, the inequality
+The \href{https://github.com/macklpgr/seven-sixths-flags/tree/v1.2.0/lean}{formal proof} starts with a finite convex hull of affine dimension seven in a finite-dimensional real normed space. The ambient dimension may be larger. The declaration \texttt{Seven.convexSevenOfFive} gives
 \[
-                    f_2(Q)\le4f_1(Q)\quad\text{for every real five-polytope }Q.
+                 f_{23}^6\le K N^7\qquad\text{and}\qquad \F^6\le K N^7,
 \]
-This is the all-polygons case of \cite[Theorem~3]{G}, proved there on paper. It is used for the edge figures in \S1 and in the six-dimensional bound. The Lean proof of the latter uses $C_6=8\,978\,450\,801\,040\,000\,000$. The smaller constant in the proof above comes from the written proof in \cite{G}.
+where $K$ is \texttt{Seven.boundConstant} evaluated at $64^4$. The proof uses $f_2\le4f_1$ for five-polytopes twice, on the edge figures in \S1 and in the six-dimensional bound with $C_6=10^{17}$. Version~1.1.0 assumed the polygon inequality. The imported proof of \cite[Theorem~3]{G} now supplies it.
 
 The code proves the partition estimate from Borsuk--Ulam, using the Tau Ceti contributors' Lean proof of that theorem \cite{TC}. It constructs the projection, counts its sides and proves Lemma~2 for arbitrary selections meeting the stated density condition. In particular, it does not assume the existence of a family of groups satisfying the estimates in this section.
 
@@ -210,13 +209,13 @@ Take the largest dyadic $k$ with $32(k-1)\le D$. Then $D<64k$, which gives the d
 
 \sect{}{Authorship and review}
 \small
-OpenAI Codex, directed by Mack Grenfell, developed the mathematics, wrote the paper and ran the checks. Three other Codex agents reviewed the original argument. A further Codex review covered the revised reduction. No person has checked the proofs. This preprint has not been peer reviewed.
+OpenAI Codex, directed by Mack Grenfell, developed the mathematics, wrote the paper and ran the checks. Three other Codex agents reviewed the original argument. Codex checked the revised reduction and incorporated the formal proof from \cite{G}. No person has checked the proofs. This preprint has not been peer reviewed.
 
 \begingroup
 \renewcommand{\refname}{References}
 \begin{thebibliography}{HS}
 \setlength{\itemsep}{3pt}
-\bibitem[G]{G} M.~Grenfell, \emph{B\'ar\'any's question on flags and faces of polytopes: dimensions five and six}, 2026. \href{https://github.com/macklpgr/flags-and-faces/blob/v1.1.0/paper/main.pdf}{Version 1.1.0}, Theorems~1--4. Appendix~A gives an elementary proof of Theorem~3.
+\bibitem[G]{G} M.~Grenfell, \emph{B\'ar\'any's question on flags and faces of polytopes: dimensions five and six}, 2026. \href{https://github.com/macklpgr/flags-and-faces/blob/v1.3.0/paper/main.pdf}{Version 1.3.0}, Theorems~1--4. Appendix~A gives an elementary proof of Theorem~3.
 \bibitem[S]{S} M.~Grenfell, \emph{Flags and faces of seven-polytopes with simple facets}, 2026. \href{https://github.com/macklpgr/flags-dimension-seven/blob/6231d5905f78db374048ade21db7da6c9b398b38/paper/main.pdf}{Preprint}.
 \bibitem[GK]{GK} L.~Guth and N.~H.~Katz, \emph{On the Erd\H os distinct distance problem in the plane}, \href{https://arxiv.org/abs/1011.4105v3}{arXiv:1011.4105v3}, Theorem~4.1 and Corollary~4.4.
 \bibitem[TC]{TC} The Tau Ceti contributors, \emph{The Borsuk--Ulam theorem}, \href{https://github.com/TauCetiProject/TauCeti/blob/3b8e3a1a5e2eba91c26ce3194549ead045dc29af/TauCeti/Topology/BorsukUlam.lean}{Lean source, revision 3b8e3a1}.
